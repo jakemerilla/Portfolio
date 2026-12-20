@@ -1275,3 +1275,13 @@ main > section{scroll-margin-top:var(--header-height,64px)}
   display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain
 }
 #projects .project-copy{overflow-wrap:anywhere}
+
+/* Each navigation target fills the viewport below the sticky header. */
+main > section,main > section.hero{
+  min-height:calc(100vh - var(--header-height,64px));
+  min-height:calc(100dvh - var(--header-height,64px));
+  scroll-margin-top:var(--header-height,64px)
+}
+@media(max-width:760px){
+  main > section{scroll-margin-top:var(--header-height,56px)}
+}
