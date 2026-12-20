@@ -27,6 +27,15 @@ Configure these environment variables on the server host. Keep the API key in th
 
 For GitHub Pages, set PORTFOLIO_ORIGIN to https://jakemerilla.github.io on the server, then set the booking-api-base meta tag in index.html to the deployed server's HTTPS origin. The browser will use that server for availability and bookings. With no configured server, booking is unavailable.
 
+### Deploy from GitHub with Render
+
+The included render.yaml defines a Node web service with a persistent disk. Creating the Blueprint in Render incurs charges for the service and disk. Review the price before deploying.
+
+1. In Render, create a Blueprint and connect the Portfolio repository.
+2. Enter RESEND_API_KEY and EMAIL_FROM in Render's secret fields. For testing with the same Resend account email as the recipient, EMAIL_FROM can be Portfolio <onboarding@resend.dev>. Use a verified sending domain for production.
+3. After deployment, copy the service's HTTPS URL. Set the content of the booking-api-base meta tag in index.html to that URL, then commit and push to GitHub.
+4. Open the GitHub Pages site and test a booking. Never put the API key in index.html or commit it to GitHub.
+
 Each email address can have one upcoming booking at a time. Matching ignores case and surrounding whitespace. This does not verify ownership of an email address. Booking names, emails and details are stored privately in data/schedule.json by default. The public calendar returns only available times. Keep the data directory private and back it up.
 
 Run the automated checks with `node --test tests/bookings.test.cjs`. The tests use a simulated email provider.
