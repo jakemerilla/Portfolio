@@ -1316,3 +1316,8 @@ main > section{scroll-margin-top:var(--header-height,64px)}
 @media(min-width:1000px){
   .certificate-media .certificate-nav span{display:block;transform:rotate(90deg)}
 }
+.booking-mode-note{
+  padding:12px 14px;border:1px solid #68404e;border-radius:10px;
+  background:#292027;color:#e0d3da
+}
+#email-request-link[hidden],#booking-mode-note[hidden]{display:none}

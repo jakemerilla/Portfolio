@@ -155,23 +155,24 @@
 </section>
 <section id="appointments" class="content-section">
 <h2>Book a meeting</h2>
-<p>Choose an available time. All appointments use Philippine time (Asia/Manila).</p>
+<p id="appointment-intro">Choose an available time. All appointments use Philippine time (Asia/Manila).</p>
 <form id="appointment-form" class="appointment-form">
 <div class="booking-calendar">
+<p id="booking-mode-note" class="booking-mode-note" role="status" hidden></p>
 <label>Duration<select name="duration"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option></select></label>
 <div class="calendar-picker">
 <div class="calendar-heading"><button id="previous-month" type="button">Previous</button><strong id="month-label" aria-live="polite"></strong><button id="next-month" type="button">Next</button></div>
 <div class="calendar-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div id="calendar-days" class="calendar-days"></div>
 </div>
-<div class="slot-picker"><strong>Available times</strong><div id="time-slots" class="time-slots"></div></div>
+<div class="slot-picker"><strong id="slot-heading">Available times</strong><div id="time-slots" class="time-slots"></div></div>
 </div>
 <div class="booking-details">
 <h3>Appointment details</h3>
 <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>Meeting details<textarea name="details" rows="4" maxlength="2000" required></textarea></label>
-<div class="form-actions"><button class="cta" type="submit" id="book-button" disabled>Book appointment</button><button id="calendar-download" type="button" hidden>Download calendar file</button></div>
+<div class="form-actions"><button class="cta" type="submit" id="book-button" disabled>Book appointment</button><button id="calendar-download" type="button" hidden>Download calendar file</button><a id="email-request-link" class="cta" hidden>Open email draft</a></div>
 <p id="appointment-status" role="status" aria-live="polite"></p>
 </div>
 </form></section>
