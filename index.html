@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Set to the HTTPS Node server origin when hosting the portfolio on GitHub Pages. -->
+<meta name="booking-api-base" content="">
 <title>Jake O. Merilla | Portfolio</title>
 <meta name="description" content="Personal portfolio of Jake O. Merilla, BSIT-1A student.">
 <link rel="stylesheet" href="style.css?v=3c4a9ed">
-<script defer src="main.js?v=3c4a9ed"></script>
+<script defer src="main.js?v=booking-notifications-1"></script>
 </head>
 <body>
 
@@ -172,7 +174,7 @@
 <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>Meeting details<textarea name="details" rows="4" maxlength="2000" required></textarea></label>
-<div class="form-actions"><button class="cta" type="submit" id="book-button" disabled>Book appointment</button><button id="calendar-download" type="button" hidden>Download calendar file</button><a id="email-request-link" class="cta" hidden>Open email draft</a></div>
+<div class="form-actions"><button class="cta" type="submit" id="book-button" disabled>Book appointment</button><button id="calendar-download" type="button" hidden>Download calendar file</button></div>
 <p id="appointment-status" role="status" aria-live="polite"></p>
 </div>
 </form></section>

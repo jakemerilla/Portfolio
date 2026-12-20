@@ -12,9 +12,24 @@ Default availability is Monday through Friday, 9 AM to 5 PM Philippine time. Boo
 
 ## Publish
 
-GitHub Pages and other static hosts offer email requests for preferred times. These requests require confirmation and do not reserve a slot. Shared bookings require the Node.js server. Opening index.html directly or using static-only hosting cannot provide live availability. Deploy to a Node.js host with HTTPS and persistent storage. Set PORT and HOST as required by the host. SCHEDULE_DATA_DIR can point to a private persistent directory.
+GitHub Pages is static hosting. Shared bookings and automatic email require the Node.js server. Deploy it to a Node.js host with HTTPS and persistent storage. Set PORT and HOST as required by the host. SCHEDULE_DATA_DIR can point to a private persistent directory. Run one server instance with the file-based store.
 
-Booking names, emails and details are stored privately in data/schedule.json by default. The public calendar returns only available times. Keep the data directory private and back it up. There is no owner dashboard or automatic email notification. Run one server instance with the file-based store.
+## Automatic appointment emails
+
+The server sends a signed appointment notification to jakemerilla7@gmail.com through Resend. The visitor's address is set as the reply address. Notifications are saved and retried on delivery failure. A provider acceptance does not guarantee inbox delivery.
+
+Configure these environment variables on the server host. Keep the API key in the host's secret settings.
+
+- RESEND_API_KEY — a Resend API key with sending permission
+- EMAIL_FROM — a sender address on your verified Resend domain, such as Portfolio <appointments@your-domain.com>
+- OWNER_EMAIL — optional recipient override
+- SCHEDULE_DATA_DIR — a private persistent directory
+
+For GitHub Pages, set PORTFOLIO_ORIGIN to https://jakemerilla.github.io on the server, then set the booking-api-base meta tag in index.html to the deployed server's HTTPS origin. The browser will use that server for availability and bookings. With no configured server, booking is unavailable.
+
+Each email address can have one upcoming booking at a time. Matching ignores case and surrounding whitespace. This does not verify ownership of an email address. Booking names, emails and details are stored privately in data/schedule.json by default. The public calendar returns only available times. Keep the data directory private and back it up.
+
+Run the automated checks with `node --test tests/bookings.test.cjs`. The tests use a simulated email provider.
 
 ## Edit the portfolio
 

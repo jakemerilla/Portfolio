@@ -65,13 +65,14 @@ const slotsElement = document.querySelector('#time-slots');
 const bookButton = document.querySelector('#book-button');
 const bookingModeNote = document.querySelector('#booking-mode-note');
 const slotHeading = document.querySelector('#slot-heading');
-const emailRequestLink = document.querySelector('#email-request-link');
-let emailRequestMode = false;
+const bookingApiBase = document.querySelector('meta[name="booking-api-base"]')?.content.trim() || '';
 function apiUrl(route) {
-  return new URL('api/' + route, document.baseURI).href;
+  return bookingApiBase
+    ? new URL('api/' + route, bookingApiBase.replace(/\/$/, '') + '/').href
+    : new URL('api/' + route, document.baseURI).href;
 }
 function staticHosting() {
-  return location.protocol === 'file:' || location.hostname.endsWith('.github.io');
+  return !bookingApiBase && (location.protocol === 'file:' || location.hostname.endsWith('.github.io'));
 }
 const previousMonth = document.querySelector('#previous-month');
 const nextMonth = document.querySelector('#next-month');
@@ -100,14 +101,12 @@ function resetSelection() {
   bookButton.disabled = true;
   calendarContent = '';
   calendarDownload.hidden = true;
-  emailRequestLink.hidden = true;
-  emailRequestLink.removeAttribute('href');
 }
 function renderSlots() {
   slotsElement.replaceChildren();
   const day = availableDays.find(item => item.date === selectedDate);
   if (!day) {
-    slotsElement.textContent = emailRequestMode ? 'Select a preferred date.' : 'Select an available date.';
+    slotsElement.textContent = 'Select an available date.';
     return;
   }
   if (!day.slots.length) {
@@ -120,8 +119,6 @@ function renderSlots() {
     button.textContent = time;
     button.setAttribute('aria-pressed', String(time === selectedTime));
     button.onclick = () => {
-      emailRequestLink.hidden = true;
-      emailRequestLink.removeAttribute('href');
       selectedTime = time;
       bookButton.disabled = false;
       appointmentStatus.textContent = formatDay(selectedDate) + ' at ' + time + ' (Philippine time)';
@@ -139,12 +136,10 @@ function renderDays() {
     button.type = 'button';
     button.textContent = String(Number(day.date.slice(-2)));
     button.classList.toggle('no-slots', day.slots.length === 0);
-    button.setAttribute('aria-label', formatDay(day.date) + (day.slots.length ? (emailRequestMode ? ', preferred date' : ', available') : ', unavailable'));
+    button.setAttribute('aria-label', formatDay(day.date) + (day.slots.length ? ', available' : ', unavailable'));
     button.setAttribute('aria-pressed', String(day.date === selectedDate));
     button.disabled = !day.slots.length;
     button.onclick = () => {
-      emailRequestLink.hidden = true;
-      emailRequestLink.removeAttribute('href');
       selectedDate = day.date;
       selectedTime = '';
       bookButton.disabled = true;
@@ -164,36 +159,12 @@ function offlineDays(value) {
   }
   return days;
 }
-function preferredDays(value, duration) {
-  return offlineDays(value).map(day => {
-    const weekday = new Date(day.date + 'T00:00:00Z').getUTCDay();
-    if (weekday === 0 || weekday === 6) return day;
-    for (let minute = 9 * 60; minute + duration <= 17 * 60; minute += 15) {
-      const time = String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
-      const start = new Date(day.date + 'T' + time + ':00+08:00').getTime();
-      if (start > Date.now() && start <= Date.now() + 90 * 86400000) day.slots.push(time);
-    }
-    return day;
-  });
-}
-function setBookingMode(emailMode) {
-  emailRequestMode = emailMode;
-  bookingModeNote.hidden = !emailMode;
-  bookingModeNote.textContent = emailMode
-    ? 'Choose a preferred date and time to request by email. Availability will be confirmed by the owner.'
-    : '';
-  document.querySelector('#appointment-intro').textContent = emailMode
-    ? 'Request a meeting in Philippine time (Asia/Manila).'
-    : 'Choose an available time. All appointments use Philippine time (Asia/Manila).';
-  slotHeading.textContent = emailMode ? 'Preferred times' : 'Available times';
-  bookButton.textContent = emailMode ? 'Prepare email request' : 'Book appointment';
-}
-function showEmailCalendar() {
-  setBookingMode(true);
-  availableDays = preferredDays(month, Number(appointmentForm.elements.duration.value));
+function showOfflineCalendar() {
+  bookingModeNote.hidden = false;
+  bookingModeNote.textContent = 'Online booking is temporarily unavailable. Please try again later.';
+  availableDays = offlineDays(month);
   renderDays();
   renderSlots();
-  appointmentStatus.textContent = '';
 }
 async function loadCalendar() {
   const number = ++requestNumber;
@@ -207,7 +178,7 @@ async function loadCalendar() {
   availableDays = offlineDays(month);
   renderDays();
   slotsElement.textContent = 'Checking availability…';
-  if (staticHosting()) { showEmailCalendar(); return; }
+  if (staticHosting()) { showOfflineCalendar(); return; }
   try {
     const duration = appointmentForm.elements.duration.value;
     const response = await fetch(apiUrl('availability?month=' + month + '&duration=' + duration), {cache:'no-store'});
@@ -215,13 +186,17 @@ async function loadCalendar() {
     const result = await response.json();
     if (number !== requestNumber) return;
     calendarOnline = true;
-    setBookingMode(false);
+    bookingModeNote.hidden = true;
+    bookingModeNote.textContent = '';
+    document.querySelector('#appointment-intro').textContent = 'Choose an available time. All appointments use Philippine time (Asia/Manila).';
+    slotHeading.textContent = 'Available times';
+    bookButton.textContent = 'Book appointment';
     availableDays = result.days;
     renderDays(); renderSlots();
   } catch {
     if (number !== requestNumber) return;
     calendarOnline = false;
-    showEmailCalendar();
+    showOfflineCalendar();
   }
 }
 previousMonth.onclick = () => { month = shiftMonth(month,-1); loadCalendar(); };
@@ -233,10 +208,6 @@ function calendarStamp(date) {
 function escapeCalendar(value) {
   return value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
 }
-appointmentForm.addEventListener('input', () => {
-  emailRequestLink.hidden = true;
-  emailRequestLink.removeAttribute('href');
-});
 appointmentForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (!selectedDate || !selectedTime) return;
@@ -245,22 +216,6 @@ appointmentForm.addEventListener('submit', async event => {
     date:selectedDate, time:selectedTime, duration:Number(data.get('duration')),
     name:data.get('name'), email:data.get('email'), details:data.get('details')
   };
-  if (emailRequestMode) {
-    const subject = 'Meeting request for ' + booking.date;
-    const message = [
-      'Hello Jake,', '', 'I would like to request a meeting.',
-      'Preferred date: ' + booking.date,
-      'Preferred time: ' + booking.time + ' (Philippine time)',
-      'Duration: ' + booking.duration + ' minutes',
-      'Name: ' + booking.name, 'Email: ' + booking.email, '',
-      'Meeting details:', booking.details
-    ].join('\n');
-    emailRequestLink.href = 'mailto:jakemerilla7@gmail.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
-    emailRequestLink.hidden = false;
-    appointmentStatus.textContent = 'Your draft is ready. Open it in your email app to send the request.';
-    return;
-  }
   bookButton.disabled = true;
   appointmentStatus.textContent = 'Checking your selected time…';
   try {

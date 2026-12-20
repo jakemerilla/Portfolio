@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { createNotificationWorker } = require('./notifications');
 
 const root = __dirname;
 const dataDir = process.env.SCHEDULE_DATA_DIR || path.join(root, 'data');
@@ -19,6 +20,8 @@ function saveStore(store) {
   fs.writeFileSync(temp, JSON.stringify(store, null, 2), {mode:0o600});
   fs.renameSync(temp, storeFile);
 }
+const notifications = createNotificationWorker({readStore, saveStore});
+const allowedOrigin = process.env.PORTFOLIO_ORIGIN || '';
 function today() {
   return new Date(Date.now() + 8 * 3600000).toISOString().slice(0,10);
 }
@@ -96,11 +99,30 @@ const server = http.createServer(async (req,res) => {
   try {
     const url = new URL(req.url,'http://localhost');
     const route = url.pathname;
+    if (route.startsWith('/api/')) {
+      const origin = req.headers.origin;
+      if (origin && origin === allowedOrigin) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      } else if (origin) {
+        let sameHost = false;
+        try { sameHost = new URL(origin).host === req.headers.host; } catch {}
+        if (!sameHost) return json(res,403,{error:'Origin not allowed.'});
+      }
+      if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+    }
     if (route === '/api/availability' && req.method === 'GET') {
+      if (!notifications.configured) return json(res,503,{error:'Appointment notifications are not configured yet.'});
       const result = availability(url.searchParams.get('month') || '',Number(url.searchParams.get('duration')));
       return result ? json(res,200,result) : json(res,400,{error:'Invalid month or duration.'});
     }
     if (route === '/api/bookings' && req.method === 'POST') {
+      if (!notifications.configured) return json(res,503,{error:'Appointment notifications are not configured yet.'});
+      if (!req.headers['content-type']?.toLowerCase().startsWith('application/json')) {
+        return json(res,415,{error:'JSON is required.'});
+      }
       if (rateLimited(req)) return json(res,429,{error:'Please try again later.'});
       const input = await body(req);
       const {date,time,duration} = input;
@@ -112,10 +134,16 @@ const server = http.createServer(async (req,res) => {
       // Read, check, and write synchronously in one process to prevent overlapping bookings.
       const store = readStore();
       const start = stamp(date,time), end = start + duration*minute;
+      if (store.bookings.some(item => item.end > Date.now() &&
+          String(item.email || '').trim().toLowerCase() === email.toLowerCase())) {
+        return json(res,409,{error:'This email already has an upcoming appointment.'});
+      }
       if (!free(start,end,store)) return json(res,409,{error:'That time was just taken. Please choose another slot.'});
-      const booking = {id:crypto.randomUUID(),date,time,duration,start,end,name,email,details,created:new Date().toISOString()};
+      const booking = {id:crypto.randomUUID(),date,time,duration,start,end,name,email,details,
+        created:new Date().toISOString(), notification:{status:'pending',attempts:0,nextAttempt:0}};
       store.bookings.push(booking);
       saveStore(store);
+      void notifications.deliver();
       return json(res,201,{id:booking.id,date,time,duration,zone});
     }
     if (route.startsWith('/api/')) return json(res,404,{error:'Not found.'});
@@ -138,7 +166,8 @@ const server = http.createServer(async (req,res) => {
   }
 });
 server.listen(port,process.env.HOST || '127.0.0.1',() => {
-  console.log('Portfolio running at http://localhost:' + port);
+  console.log('Portfolio running at http://localhost:' + server.address().port);
+  notifications.start();
 });
 
 
