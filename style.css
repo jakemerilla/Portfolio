@@ -1263,3 +1263,15 @@ main > section{scroll-margin-top:var(--header-height,64px)}
   .hero .hanging{width:min(205px,85%)}
   .hero .profile-side-logo{width:min(42vw,190px)}
 }
+
+/* Let project previews use the full section width and wrap as space changes. */
+#projects .project-links{
+  width:100%;max-width:none;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:clamp(16px,1.5vw,28px);align-items:start
+}
+#projects .project-item{min-width:0}
+#projects .project-link img{
+  display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain
+}
+#projects .project-copy{overflow-wrap:anywhere}
