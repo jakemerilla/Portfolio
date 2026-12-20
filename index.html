@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GitHub Pages uses public booking issues processed by GitHub Actions. -->
-<meta name="github-booking-repo" content="jakemerilla/Portfolio">
-<meta name="booking-api-base" content="">
 <title>Jake O. Merilla | Portfolio</title>
 <meta name="description" content="Personal portfolio of Jake O. Merilla, BSIT-1A student.">
-<link rel="stylesheet" href="style.css?v=3c4a9ed">
-<script defer src="main.js?v=github-bookings-1"></script>
+<link rel="stylesheet" href="style.css?v=personal-calendar-1">
+<script defer src="main.js?v=personal-calendar-1"></script>
+<script defer src="personal-calendar.js?v=1"></script>
 </head>
 <body>
 
 <header class="site-header">
 
 <button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
-<nav id="links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#graphic-design">Graphic Design</a><a href="#academics">Academics</a><a href="#web-technologies">Learned skills</a><a href="#appointments">Appointments</a></nav>
+<nav id="links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#graphic-design">Graphic Design</a><a href="#academics">Academics</a><a href="#web-technologies">Learned skills</a><a href="#personal-calendar">My calendar</a></nav>
 </header>
 <main>
 <section id="home" class="hero">
@@ -156,29 +154,29 @@
 <article class="template-card"><span class="template-meta">Database</span><h3>MySQL</h3></article>
 </div>
 </section>
-<section id="appointments" class="content-section">
-<h2>Book a meeting</h2>
-<p id="appointment-intro">Choose an available time. All appointments use Philippine time (Asia/Manila).</p>
-<form id="appointment-form" class="appointment-form">
-<div class="booking-calendar">
-<p id="booking-mode-note" class="booking-mode-note" role="status" hidden></p>
-<label>Duration<select name="duration"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option></select></label>
-<div class="calendar-picker">
-<div class="calendar-heading"><button id="previous-month" type="button">Previous</button><strong id="month-label" aria-live="polite"></strong><button id="next-month" type="button">Next</button></div>
-<div class="calendar-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-<div id="calendar-days" class="calendar-days"></div>
+<section id="personal-calendar" class="content-section">
+<h2>My calendar</h2>
+<p>My availability in Philippine time (UTC+8).</p>
+<div class="personal-calendar-layout">
+  <div class="personal-month">
+    <div class="personal-month-heading">
+      <button id="personal-prev" type="button" aria-label="Previous month">‹</button>
+      <strong id="personal-month-label" aria-live="polite"></strong>
+      <button id="personal-next" type="button" aria-label="Next month">›</button>
+    </div>
+    <div class="personal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div id="personal-days" class="personal-days"></div>
+    <button id="personal-today" type="button" class="personal-today">Today</button>
+  </div>
+  <aside class="personal-availability" aria-label="Daily availability">
+    <p id="personal-now" class="personal-now" role="status"></p>
+    <h3 id="personal-date-label" aria-live="polite"></h3>
+    <div class="availability-row"><span class="availability-dot busy"></span><div><strong>Busy</strong><p>12:00 AM – 2:00 PM</p></div></div>
+    <div class="availability-row available"><span class="availability-dot free"></span><div><strong>Available</strong><p>2:00 PM – 5:00 PM</p></div></div>
+    <div class="availability-row"><span class="availability-dot busy"></span><div><strong>Busy</strong><p>5:00 PM – 12:00 AM</p></div></div>
+  </aside>
 </div>
-<div class="slot-picker"><strong id="slot-heading">Available times</strong><div id="time-slots" class="time-slots"></div></div>
-</div>
-<div class="booking-details">
-<h3>Appointment details</h3>
-<label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
-<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-<label>Meeting details<textarea name="details" rows="4" maxlength="2000" required></textarea></label>
-<div class="form-actions"><button class="cta" type="submit" id="book-button" disabled>Book appointment</button><button id="calendar-download" type="button" hidden>Download calendar file</button></div>
-<p id="appointment-status" role="status" aria-live="polite"></p>
-</div>
-</form></section>
+</section>
 </main>
 <footer class="site-footer">
 <div class="night-sky" aria-hidden="true">

@@ -518,113 +518,44 @@ body{text-align:justify}
 }
 body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 
-.appointment-form{max-width:760px;display:grid;gap:16px;padding:24px;background:#1b1719;border:1px solid #35272d;border-radius:16px;margin-top:22px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.appointment-form label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.appointment-form input,.appointment-form select,.appointment-form textarea{
-  width:100%;min-width:0;background:#101010;border:1px solid #49323b;border-radius:8px;
-  color:#fff;font:inherit;padding:11px 12px;color-scheme:dark
+.personal-calendar-layout{
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);
+  gap:clamp(16px,3vw,36px);align-items:start;margin-top:24px
 }
-.appointment-form textarea{resize:vertical}
-.appointment-form p{font-size:14px;color:var(--muted);margin:0}
-.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.form-actions .cta{border:0;color:white;margin:0}
-#calendar-download{color:white;background:#35272d;border:1px solid #68404e;border-radius:8px;padding:9px 16px}
-@media(max-width:600px){.form-row{grid-template-columns:1fr}.appointment-form{padding:16px}}
-
-.calendar-picker{border:1px solid #49323b;border-radius:12px;padding:16px}
-.calendar-heading,.calendar-week,.calendar-days{display:grid;align-items:center;gap:5px}
-.calendar-heading{grid-template-columns:auto 1fr auto;text-align:center;margin-bottom:12px}
-.calendar-week,.calendar-days{grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
-.calendar-week{color:var(--muted);font-size:12px;margin-bottom:6px}
-.calendar-heading button,.calendar-days button,.time-slots button,.schedule-entry button{
-  color:#fff;background:#292027;border:1px solid #49323b;border-radius:8px;padding:8px
+.personal-month,.personal-availability{
+  min-width:0;background:#1b1719;border:1px solid #49323b;border-radius:16px;
+  padding:clamp(12px,2vw,26px)
 }
-.calendar-days button:disabled,.calendar-heading button:disabled,.form-actions button:disabled{opacity:.38;cursor:not-allowed}
-.calendar-days button[aria-pressed=true],.time-slots button[aria-pressed=true]{background:#6d001a;border-color:#e990a7}
-.time-slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.schedule-entry{margin:12px 0;max-width:760px}
-#admin-panel{max-width:760px}
-#admin-panel[hidden]{display:none!important}
-#admin-panel h2{font-size:30px;margin-top:24px}
-
-.manage-link{display:inline-block;margin-top:16px;color:#e990a7;font-size:14px}
-.manage-link:hover{text-decoration:underline}
-
-.calendar-days button{min-height:38px}
-.calendar-days button:disabled{opacity:.6}
+.personal-month-heading,.personal-week,.personal-days{display:grid;align-items:center;gap:6px}
+.personal-month-heading{grid-template-columns:40px minmax(0,1fr) 40px;text-align:center;margin-bottom:16px}
+.personal-month-heading strong{font-size:clamp(18px,2vw,26px)}
+.personal-week,.personal-days{grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.personal-week{color:var(--muted);font-size:clamp(11px,1.2vw,15px);margin-bottom:8px}
+.personal-month button{
+  color:#fff;background:#292027;border:1px solid #49323b;border-radius:8px;
+  cursor:pointer;min-width:0
+}
+.personal-month-heading button{height:40px;font-size:24px;line-height:1}
+.personal-days button{min-height:clamp(35px,4.5vw,60px);padding:4px}
+.personal-days button[aria-current=date]{border-color:#e990a7}
+.personal-days button[aria-pressed=true]{background:#6d001a;border-color:#e990a7}
+.personal-month button:hover{border-color:#e990a7;background:#482331}
+.personal-month button:focus-visible{outline:2px solid #e990a7;outline-offset:2px}
+.personal-today{margin-top:14px;padding:8px 14px}
+.personal-availability h3{font-size:clamp(20px,2vw,26px);margin:0 0 16px}
+.personal-now{display:inline-block;margin:0 0 12px;padding:5px 10px;border:1px solid #795362;border-radius:20px;color:#e3bac9;font-weight:600}
+.personal-now.is-available{color:#7bdd9f;border-color:#56bf86}
+.availability-row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #49323b}
+.availability-row p{margin:3px 0 0;color:var(--muted)}
+.availability-dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+.availability-dot.busy{background:#9b7381}
+.availability-dot.free{background:#56bf86}
+.availability-row.available strong{color:#7bdd9f}
+@media(max-width:800px){.personal-calendar-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.personal-days,.personal-week{gap:3px}.personal-month{padding:9px}}
 
 .id-card,.card-stage.dragging .id-card{
   cursor:default;touch-action:auto;user-select:auto
-}
-
-.calendar-days button{cursor:pointer}
-.calendar-days button.no-slots{color:#a99ca2;background:#211b1e}
-.calendar-days button[aria-pressed=true]{color:#fff;background:#6d001a;border-color:#e990a7}
-
-#appointments .appointment-form{width:100%;max-width:none}
-#appointments .calendar-picker{width:100%}
-#appointments .calendar-days button{min-width:0}
-
-/* Keep the booking calendar prominent in the page layout. */
-#appointments{background:linear-gradient(135deg,#1e1419,#101010);padding-block:clamp(42px,6vw,88px)}
-#appointments .calendar-picker{
-  display:block;width:100%;background:#21191d;border:1px solid #68404e;
-  padding:clamp(12px,2vw,28px)
-}
-#appointments .calendar-heading{margin-bottom:18px}
-#appointments .calendar-heading strong{font-size:clamp(17px,2vw,24px)}
-#appointments .calendar-week{font-size:13px;color:#e2c6d0}
-#appointments .calendar-days{display:grid;gap:clamp(4px,.7vw,10px)}
-#appointments .calendar-days button{
-  min-height:clamp(40px,5.5vw,78px);width:100%;font-size:clamp(14px,1.5vw,20px);
-  background:#38222b;border:1px solid #704152
-}
-#appointments .calendar-days button.no-slots{background:#211b1e;border-color:#3e3036;color:#b8a9af}
-#appointments .calendar-days button[aria-pressed=true]{background:#6d001a;border-color:#e990a7;color:#fff}
-#appointments .appointment-form{background:#181416}
-
-#appointments .calendar-placeholder{
-  display:grid;place-items:center;min-height:clamp(40px,5.5vw,78px);
-  background:#211b1e;border:1px solid #3e3036;border-radius:8px;color:#b8a9af
-}
-#appointments .calendar-picker{min-height:260px}
-
-/* Responsive calendar and booking details */
-#appointments .appointment-form{
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
-  align-items:start;gap:clamp(18px,3vw,40px);padding:clamp(14px,2vw,28px)
-}
-.booking-calendar,.booking-details{min-width:0;display:grid;gap:16px;align-content:start}
-.booking-details h3{font-size:clamp(19px,2vw,26px);margin:0}
-#appointments .calendar-picker{min-height:0;padding:clamp(8px,1.2vw,18px)}
-#appointments .calendar-heading button{padding:7px 9px;font-size:clamp(11px,1vw,14px)}
-#appointments .calendar-heading strong{font-size:clamp(14px,1.5vw,22px)}
-#appointments .calendar-days{gap:clamp(3px,.5vw,7px)}
-#appointments .calendar-days button,#appointments .calendar-placeholder{
-  min-height:clamp(32px,3.4vw,52px);padding:4px;font-size:clamp(13px,1.2vw,17px)
-}
-#appointments .calendar-days button{
-  transition:background-color .15s,border-color .15s,color .15s
-}
-@media(hover:hover){
-  #appointments .calendar-days button:hover{
-    background:#84213a;border-color:#f0a6ba;color:#fff
-  }
-}
-#appointments .calendar-days button:focus-visible{
-  outline:2px solid #f0a6ba;outline-offset:2px
-}
-@media(max-width:900px){
-  #appointments .appointment-form{grid-template-columns:minmax(0,1fr)}
-  #appointments .calendar-days button,#appointments .calendar-placeholder{min-height:clamp(34px,7vw,54px)}
-}
-@media(max-width:420px){
-  #appointments .appointment-form{padding:10px;gap:20px}
-  #appointments .calendar-picker{padding:7px}
-  #appointments .calendar-week{font-size:10px}
-  #appointments .calendar-heading{gap:3px}
-  #appointments .calendar-heading button{padding:6px 5px}
 }
 
 .site-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px var(--pad)}
@@ -932,8 +863,7 @@ body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 body,button,input,select,textarea{
   font-size:clamp(16px,1.4vw,18px)
 }
-.hero .intro p,.content-section p,.appointment-form p,
-.appointment-form label,.site-footer,.site-header nav,
+.hero .intro p,.content-section p,.site-footer,.site-header nav,
 .gallery-caption p,.certificate-source,.certificate-options button{
   font-size:clamp(16px,1.4vw,18px)
 }
@@ -1140,9 +1070,6 @@ body,button,input,select,textarea{
   .hero{min-height:auto}
 }
 
-/* Align the booking heading near the top when navigating to it */
-#appointments{padding-top:12px}
-#appointments > h2{margin-top:0}
 /* Keep navigation visible and show the current section */
 .site-header{position:sticky;top:0}
 main > section{scroll-margin-top:64px}
@@ -1210,19 +1137,12 @@ main > section{scroll-margin-top:64px}
 /* Readable, scalable labels and controls */
 html{font-size:100%}
 body,button,input,select,textarea{font-size:clamp(1rem,.9rem + .25vw,1.125rem)}
-.hero .intro p,.content-section p,.appointment-form p,
-.appointment-form label,.site-footer,.site-header nav,
+.hero .intro p,.content-section p,
+.site-footer,.site-header nav,
 .gallery-caption p,.certificate-source{font-size:clamp(1rem,.9rem + .25vw,1.125rem)}
 h2{font-size:clamp(2.25rem,4.5vw,4.25rem)}
 .hero h1{font-size:clamp(3rem,5.5vw,4.75rem)}
-.template-meta,.certificate-kicker,.calendar-week,
-#appointments .calendar-week{font-size:.9375rem}
-#appointments .calendar-heading button,
-#appointments .calendar-days button,#appointments .calendar-placeholder,
-.certificate-options button,.project-date{font-size:1rem}
-#appointments .calendar-heading strong{font-size:clamp(1rem,1.5vw,1.375rem)}
-#appointments .calendar-heading{grid-template-columns:auto minmax(0,1fr) auto}
-#appointments .calendar-days button{min-height:2.5rem}
+.template-meta,.certificate-kicker,.certificate-options button,.project-date{font-size:1rem}
 .site-header{height:auto;min-height:64px;padding-block:6px}
 .site-header #links{flex-wrap:wrap}
 main > section{scroll-margin-top:var(--header-height,64px)}
@@ -1232,10 +1152,6 @@ main > section{scroll-margin-top:var(--header-height,64px)}
   .site-header{min-height:56px;padding-block:4px}
   .site-header #links.open{flex-wrap:nowrap}
   main > section{scroll-margin-top:var(--header-height,56px)}
-}
-@media(max-width:480px){
-  #appointments .calendar-week{font-size:.875rem}
-  #appointments .calendar-heading button{padding:6px 4px}
 }
 /* Collapse navigation before enlarged links crowd the header. */
 @media(max-width:1000px){
@@ -1316,8 +1232,3 @@ main > section{scroll-margin-top:var(--header-height,64px)}
 @media(min-width:1000px){
   .certificate-media .certificate-nav span{display:block;transform:rotate(90deg)}
 }
-.booking-mode-note{
-  padding:12px 14px;border:1px solid #68404e;border-radius:10px;
-  background:#292027;color:#e0d3da
-}
-#email-request-link[hidden],#booking-mode-note[hidden]{display:none}

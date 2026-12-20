@@ -1,0 +1,65 @@
+(() => {
+  const days = document.querySelector('#personal-days');
+  if (!days) return;
+  const monthLabel = document.querySelector('#personal-month-label');
+  const dateLabel = document.querySelector('#personal-date-label');
+  const status = document.querySelector('#personal-now');
+  const today = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  const dateObject = value => new Date(value + 'T00:00:00Z');
+  const iso = date => date.toISOString().slice(0, 10);
+  const format = (date, options) => new Intl.DateTimeFormat('en', {...options, timeZone:'UTC'}).format(date);
+  let selected = today();
+  let month = selected.slice(0, 7);
+
+  function updateStatus() {
+    const manila = new Date(Date.now() + 8 * 3600000);
+    const free = manila.getUTCHours() >= 14 && manila.getUTCHours() < 17;
+    status.textContent = free ? 'Available now' : 'Busy now';
+    status.classList.toggle('is-available', free);
+  }
+  function render() {
+    const first = dateObject(month + '-01');
+    monthLabel.textContent = format(first, {month:'long', year:'numeric'});
+    dateLabel.textContent = format(dateObject(selected), {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+    days.replaceChildren();
+    for (let i = 0; i < first.getUTCDay(); i++) {
+      const blank = document.createElement('span');
+      blank.setAttribute('aria-hidden', 'true');
+      days.append(blank);
+    }
+    for (let day = 1; day <= 31; day++) {
+      const date = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), day));
+      if (date.getUTCMonth() !== first.getUTCMonth()) break;
+      const value = iso(date);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = String(day);
+      button.setAttribute('aria-label', format(date, {weekday:'long', month:'long', day:'numeric', year:'numeric'}) + ', available 2 to 5 PM');
+      button.setAttribute('aria-pressed', String(value === selected));
+      if (value === today()) button.setAttribute('aria-current', 'date');
+      button.addEventListener('click', () => {
+        selected = value;
+        render();
+        days.querySelector('[aria-pressed="true"]')?.focus();
+      });
+      days.append(button);
+    }
+  }
+  function move(amount) {
+    const first = dateObject(month + '-01');
+    const target = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + amount, 1));
+    month = iso(target).slice(0, 7);
+    selected = month + '-01';
+    render();
+  }
+  document.querySelector('#personal-prev').addEventListener('click', () => move(-1));
+  document.querySelector('#personal-next').addEventListener('click', () => move(1));
+  document.querySelector('#personal-today').addEventListener('click', () => {
+    selected = today();
+    month = selected.slice(0, 7);
+    render();
+  });
+  render();
+  updateStatus();
+  setInterval(updateStatus, 60000);
+})();
