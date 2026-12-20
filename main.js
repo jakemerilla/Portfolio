@@ -66,6 +66,16 @@ const bookButton = document.querySelector('#book-button');
 const bookingModeNote = document.querySelector('#booking-mode-note');
 const slotHeading = document.querySelector('#slot-heading');
 const bookingApiBase = document.querySelector('meta[name="booking-api-base"]')?.content.trim() || '';
+const githubRepo = document.querySelector('meta[name="github-booking-repo"]')?.content.trim() || '';
+const githubBooking = !bookingApiBase && location.hostname.endsWith('.github.io') &&
+  /^[\w.-]+\/[\w.-]+$/.test(githubRepo);
+if (githubBooking) {
+  for (const name of ['name', 'email', 'details']) {
+    const input = appointmentForm.elements[name];
+    input.disabled = true;
+    input.closest('label').hidden = true;
+  }
+}
 function apiUrl(route) {
   return bookingApiBase
     ? new URL('api/' + route, bookingApiBase.replace(/\/$/, '') + '/').href
@@ -166,6 +176,42 @@ function showOfflineCalendar() {
   renderDays();
   renderSlots();
 }
+let githubReservations = null, githubReservationsAt = 0;
+async function loadGithubReservations() {
+  if (githubReservations && Date.now() - githubReservationsAt < 30000) return githubReservations;
+  const all = [];
+  for (let page = 1; ; page++) {
+    const response = await fetch('https://api.github.com/repos/' + githubRepo +
+      '/issues?state=all&labels=portfolio-booking-confirmed&per_page=100&page=' + page);
+    if (!response.ok) throw new Error('GitHub availability unavailable');
+    const batch = await response.json();
+    if (!Array.isArray(batch)) throw new Error('Invalid response');
+    for (const issue of batch) {
+      const match = /^Portfolio booking \| (\d{4}-\d{2}-\d{2}) \| (\d{2}:\d{2}) \| (15|30|60)$/.exec(issue.title);
+      if (!match || issue.pull_request) continue;
+      const start = new Date(match[1] + 'T' + match[2] + ':00+08:00').getTime();
+      if (Number.isFinite(start)) all.push({start, end:start + Number(match[3]) * 60000});
+    }
+    if (batch.length < 100) break;
+  }
+  githubReservations = all;
+  githubReservationsAt = Date.now();
+  return all;
+}
+function githubDays(value, duration, reservations) {
+  return offlineDays(value).map(day => {
+    const weekday = new Date(day.date + 'T00:00:00Z').getUTCDay();
+    if (weekday === 0 || weekday === 6) return day;
+    for (let m = 540; m + duration <= 1020; m += 15) {
+      const time = String(Math.floor(m / 60)).padStart(2,'0') + ':' + String(m % 60).padStart(2,'0');
+      const start = new Date(day.date + 'T' + time + ':00+08:00').getTime();
+      const end = start + duration * 60000;
+      if (start > Date.now() && start <= Date.now() + 90 * 86400000 &&
+          !reservations.some(r => start < r.end && end > r.start)) day.slots.push(time);
+    }
+    return day;
+  });
+}
 async function loadCalendar() {
   const number = ++requestNumber;
   resetSelection();
@@ -178,6 +224,21 @@ async function loadCalendar() {
   availableDays = offlineDays(month);
   renderDays();
   slotsElement.textContent = 'Checking availability…';
+  if (githubBooking) {
+    try {
+      const reservations = await loadGithubReservations();
+      if (number !== requestNumber) return;
+      calendarOnline = true;
+      availableDays = githubDays(month, Number(appointmentForm.elements.duration.value), reservations);
+      bookingModeNote.hidden = false;
+      bookingModeNote.textContent = 'Requests are public on GitHub and require a GitHub account. Your time is reserved after confirmation on the issue.';
+      bookButton.textContent = 'Continue to GitHub';
+      renderDays(); renderSlots();
+    } catch {
+      if (number === requestNumber) showOfflineCalendar();
+    }
+    return;
+  }
   if (staticHosting()) { showOfflineCalendar(); return; }
   try {
     const duration = appointmentForm.elements.duration.value;
@@ -216,6 +277,15 @@ appointmentForm.addEventListener('submit', async event => {
     date:selectedDate, time:selectedTime, duration:Number(data.get('duration')),
     name:data.get('name'), email:data.get('email'), details:data.get('details')
   };
+  if (githubBooking) {
+    const title = 'Portfolio booking | ' + booking.date + ' | ' + booking.time + ' | ' + booking.duration;
+    const url = 'https://github.com/' + githubRepo + '/issues/new?' +
+      new URLSearchParams({title, body:'Public appointment request. Submit this issue to request the selected time. Please do not add private information.'});
+    window.open(url, '_blank', 'noopener,noreferrer');
+    githubReservationsAt = 0;
+    appointmentStatus.textContent = 'Submit the issue on GitHub to request this time. The issue will show the confirmation.';
+    return;
+  }
   bookButton.disabled = true;
   appointmentStatus.textContent = 'Checking your selected time…';
   try {
