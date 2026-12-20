@@ -1232,3 +1232,34 @@ main > section{scroll-margin-top:var(--header-height,64px)}
 @media(min-width:1000px){
   .certificate-media .certificate-nav span{display:block;transform:rotate(90deg)}
 }
+
+/* Stable initial hero layout at desktop, zoomed and narrow Edge widths. */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:calc(100vh - 64px);
+  min-height:calc(100svh - 64px);
+  padding:clamp(32px,6vh,80px) clamp(24px,8vw,120px);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(24px,4vw,64px);align-items:center
+}
+.hero .intro{min-width:0}
+.hero .card-stage{
+  position:static;min-width:0;min-height:clamp(380px,60vh,640px);
+  display:flex;align-items:center;justify-content:center;
+  padding:0 clamp(12px,4vw,64px) 0 0
+}
+.hero .hanging{position:relative;width:min(285px,90%);padding:0;flex:none}
+.hero .profile-side-logo{
+  position:absolute;top:0;right:0;transform:none;
+  width:min(43vw,650px);height:auto;max-height:calc(100% - 24px);
+  object-fit:contain;opacity:.1;pointer-events:none
+}
+@media(max-width:760px){
+  .hero{
+    min-height:auto;grid-template-columns:minmax(0,1fr);
+    padding:28px clamp(18px,5vw,48px) 32px;gap:16px
+  }
+  .hero .card-stage{min-height:0;padding:155px 0 24px}
+  .hero .hanging{width:min(205px,85%)}
+  .hero .profile-side-logo{width:min(42vw,190px)}
+}

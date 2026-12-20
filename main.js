@@ -38,23 +38,40 @@ function updateRotation() {
 updateRotation();
 reducedMotion.addEventListener('change', updateRotation);
 
-/* Size the lace and entrance animation. */
+/* Size the lace after layout, including changes from loaded fonts and images. */
 const card = document.querySelector('.id-card');
 const stage = document.querySelector('.card-stage');
 const hanging = document.querySelector('.hanging');
 const hero = document.querySelector('.hero');
-function sizeLace() {
+function documentTop(target) {
   let top = 0;
-  for (let element = hanging; element; element = element.offsetParent) {
+  for (let element = target; element; element = element.offsetParent) {
     top += element.offsetTop;
   }
-  const origin = window.matchMedia("(max-width: 760px)").matches ? top - 180 : hero.offsetTop;
+  return top;
+}
+function sizeLace() {
+  const top = documentTop(hanging);
+  const origin = window.matchMedia('(max-width: 760px)').matches
+    ? documentTop(stage) + 8 : documentTop(hero);
   const distance = Math.max(80, top - origin);
   hanging.style.setProperty('--strap-length', (distance / Math.cos(12 * Math.PI / 180) + 12) + 'px');
   hanging.style.setProperty('--drop-distance', -(distance + card.offsetHeight) + 'px');
 }
+let laceFrame = 0;
+function scheduleLaceSize() {
+  if (laceFrame) return;
+  laceFrame = requestAnimationFrame(() => { laceFrame = 0; sizeLace(); });
+}
 sizeLace();
-window.addEventListener('resize', sizeLace);
+window.addEventListener('resize', scheduleLaceSize);
+window.addEventListener('load', scheduleLaceSize, {once:true});
+document.fonts?.ready.then(scheduleLaceSize);
+if ('ResizeObserver' in window) {
+  const laceObserver = new ResizeObserver(scheduleLaceSize);
+  laceObserver.observe(stage);
+  laceObserver.observe(card);
+}
 hanging.addEventListener('animationend', e => { if (e.animationName === 'dropIn') hanging.classList.remove('intro-drop'); });
 /* Replace sample dates and add image paths when your certificates are ready. */
 const certificateExamples = {
