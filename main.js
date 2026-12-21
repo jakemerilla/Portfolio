@@ -94,6 +94,13 @@ const certificateExamples = {
     provider:'C.A.B. Industrial Technical Institute Inc. and Ralmex Opportunity Skills Development Services',
     date:'June 9, 2024',
     image:'ImportantFile/certificates/basic-computer-literacy-excellence.svg'
+  },
+  bestpresenter: {
+    title:'HUBOG 2026 Best Presenter',
+    description:'This award recognizes exceptional presentation, creativity and dedication during HUBOG 2026 at the University of Camarines Norte.',
+    provider:'HUBOG 2026, University of Camarines Norte',
+    date:'November 13, 2026',
+    image:'ImportantFile/certificates/hubog-2026-best-presenter.png'
   }
 };
 let certificateVisible = false;
@@ -542,7 +549,6 @@ if (eventViewer && typeof eventViewer.showModal === 'function' && eventImages.le
     const image = eventImages[eventIndex].querySelector('img');
     viewerImage.src = image.src;
     viewerImage.alt = image.alt;
-    viewerImage.classList.toggle('certificate-artwork', eventIndex === 3);
     viewerCount.textContent = 'Image ' + (eventIndex + 1) + ' of ' + eventImages.length;
   }
   eventImages.forEach((button, index) => button.addEventListener('click', () => {

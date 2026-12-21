@@ -1508,15 +1508,8 @@ img[src$="computer-literacy-completion.svg"] {
 img[src$="basic-computer-literacy-excellence.svg"] {
   clip-path: polygon(6.4% 5.6%, 94.3% 5.2%, 95.3% 97.7%, 4.9% 96.7%);
 }
-.event-thumbnails img[src$="hubog-2026-artwork.png"],
-#event-viewer-image.certificate-artwork {
+img[src$="hubog-2026-best-presenter.png"] {
   clip-path: polygon(1% 5.8%, 3.1% 4%, 97.4% 4.7%, 98.4% 92.7%, 1% 96.8%);
-}
-#event-viewer-image.certificate-artwork {
-  width: min(100%, 93.333dvh);
-  height: auto;
-  max-height: 70dvh;
-  margin: auto;
 }
 #event-viewer {
   width: min(1000px, calc(100% - 24px));
