@@ -131,6 +131,41 @@ document.querySelectorAll('[data-certificate]').forEach(button => {
 });
 selectCertificate('cssnc2');
 
+/* Tilt the displayed certificate toward the pointer on hover. */
+const certificatePreview = document.querySelector('.certificate-preview');
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+let tiltFrame = 0, tiltPoint = null;
+function resetCertificateTilt() {
+  if (tiltFrame) cancelAnimationFrame(tiltFrame);
+  tiltFrame = 0;
+  tiltPoint = null;
+  certificatePreview.classList.remove('is-tilting');
+  certificatePreview.style.removeProperty('--tilt-x');
+  certificatePreview.style.removeProperty('--tilt-y');
+  certificatePreview.style.removeProperty('--shadow-x');
+}
+certificatePreview.addEventListener('pointermove', event => {
+  if (!canHover.matches || reducedMotion.matches || event.pointerType === 'touch' ||
+      document.querySelector('#certificate-photo').hidden) return;
+  tiltPoint = {x:event.clientX, y:event.clientY};
+  if (tiltFrame) return;
+  tiltFrame = requestAnimationFrame(() => {
+    tiltFrame = 0;
+    if (!tiltPoint) return;
+    const rect = certificatePreview.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(-1, Math.min(1, (tiltPoint.x - rect.left) / rect.width * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (tiltPoint.y - rect.top) / rect.height * 2 - 1));
+    certificatePreview.style.setProperty('--tilt-x', (-y * 10) + 'deg');
+    certificatePreview.style.setProperty('--tilt-y', (x * 12) + 'deg');
+    certificatePreview.style.setProperty('--shadow-x', (-x * 12) + 'px');
+    certificatePreview.classList.add('is-tilting');
+  });
+});
+certificatePreview.addEventListener('pointerleave', resetCertificateTilt);
+certificatePreview.addEventListener('pointercancel', resetCertificateTilt);
+reducedMotion.addEventListener('change', resetCertificateTilt);
+canHover.addEventListener('change', resetCertificateTilt);
 
 
 /* Seamless gallery adapted from the supplied CodePen loop.
