@@ -11,7 +11,7 @@
   </head>
   <body>
     <header class="site-header">
-      <button type="button" id="menu" aria-label="Open navigation" aria-controls="links" aria-expanded="false">☰</button>
+      <button type="button" id="menu" aria-label="Open navigation" aria-controls="links" aria-expanded="false"><span aria-hidden="true"></span></button>
       <div class="nav-backdrop" aria-hidden="true"></div>
       <nav id="links" aria-label="Portfolio navigation">
         <p class="nav-panel-title">Navigation</p>
@@ -159,7 +159,7 @@
             <h2 id="comic-title">UTS Comic</h2>
             <button type="button" id="comic-close" aria-label="Close comic viewer">×</button>
           </div>
-          <img id="comic-page" alt="UTS comic, page 1">
+          <div class="viewer-media"><img id="comic-page" alt="UTS comic, page 1"></div>
           <div class="comic-reader-controls">
             <button type="button" id="comic-prev" aria-label="Previous page">‹</button>
             <span id="comic-count" aria-live="polite">Page 1 of 4</span>
@@ -200,7 +200,7 @@
             <h2 id="event-viewer-title">HUBOG 2026</h2>
             <button type="button" id="event-close" aria-label="Close event viewer">×</button>
           </div>
-          <img id="event-viewer-image" alt="HUBOG 2026 group photo">
+          <div class="viewer-media"><img id="event-viewer-image" alt="HUBOG 2026 group photo"></div>
           <div class="comic-reader-controls">
             <button type="button" id="event-prev" aria-label="Previous event image">‹</button>
             <span id="event-count" aria-live="polite">Image 1 of 4</span>

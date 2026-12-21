@@ -10,7 +10,6 @@ function toggleMenu(open, restoreFocus = false) {
   links.inert = compactNavigation.matches && !open;
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  menu.textContent = open ? '×' : '☰';
   if (open) {
     requestAnimationFrame(() => (links.querySelector('[aria-current="location"]') || links.querySelector('a'))?.focus());
   } else if (restoreFocus) {
@@ -54,21 +53,41 @@ document.addEventListener('keydown', event => {
 });
 
 const role = document.querySelector('#role');
+const cursor = document.querySelector('.roles .cursor');
 const roles = ['UI/UX', 'Backend', 'FrontEnd', 'Database'];
 let current = 0;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let timer;
+let roleFade;
 function updateRotation() {
   clearInterval(timer);
-  if (!reducedMotion.matches) {
-    timer = setInterval(() => {
+  if (roleFade) {
+    roleFade.onfinish = null;
+    roleFade.cancel();
+  }
+  if (reducedMotion.matches || document.hidden || !role.animate) return;
+  timer = setInterval(() => {
+    roleFade = role.animate(
+      [{opacity:1, translate:'0 0'}, {opacity:.25, translate:'0 -.18em'}],
+      {duration:160, easing:'ease-in', fill:'forwards'}
+    );
+    roleFade.onfinish = () => {
+      const previous = cursor.offsetLeft;
       current = (current + 1) % roles.length;
       role.textContent = roles[current];
-    }, 2000);
-  }
+      roleFade.cancel();
+      roleFade = role.animate(
+        [{opacity:.25, translate:'0 .2em'}, {opacity:1, translate:'0 0'}],
+        {duration:320, easing:'cubic-bezier(.22,.7,.25,1)'}
+      );
+      cursor.animate([{translate:(previous - cursor.offsetLeft) + 'px 0'}, {translate:'0 0'}],
+        {duration:320, easing:'cubic-bezier(.22,.7,.25,1)'});
+    };
+  }, 2400);
 }
 updateRotation();
 reducedMotion.addEventListener('change', updateRotation);
+document.addEventListener('visibilitychange', updateRotation);
 
 /* Size the lace after layout, including changes from loaded fonts and images. */
 const card = document.querySelector('.id-card');
@@ -150,37 +169,87 @@ function typeCertificateText() {
     .filter(element => element && !element.closest('[hidden]') && element.textContent.trim());
   certificateTypingNodes = elements.map(element => {
     const text = element.textContent;
-    const characters = Array.from(text);
     const accessible = document.createElement('span');
     accessible.className = 'typewriter-accessible';
     accessible.textContent = text;
-    const reserve = document.createElement('span');
-    reserve.className = 'typewriter-reserve';
-    reserve.setAttribute('aria-hidden', 'true');
-    reserve.textContent = text;
     const visible = document.createElement('span');
     visible.className = 'typewriter-text';
     visible.setAttribute('aria-hidden', 'true');
-    element.replaceChildren(accessible, reserve, visible);
-    return {element, text, characters, visible};
+    // Keep the untyped letters in the same line layout so words never jump.
+    const tail = document.createElement('span');
+    tail.className = 'typewriter-tail';
+    tail.setAttribute('aria-hidden', 'true');
+    tail.textContent = text;
+    element.replaceChildren(accessible, visible, tail);
+    return {element, text, visible, tail, shown:0};
   });
   let started = null;
   function frame(now) {
     if (started === null) started = now;
-    let count = Math.floor((now - started) / 15);
+    let count = Math.floor((now - started) / 12);
     let complete = true;
     for (const node of certificateTypingNodes) {
-      const shown = Math.max(0, Math.min(count, node.characters.length));
-      node.visible.textContent = node.characters.slice(0, shown).join('');
-      node.visible.classList.toggle('is-typing', count >= 0 && count < node.characters.length);
-      if (count < node.characters.length) complete = false;
-      count -= node.characters.length + 8;
+      const shown = Math.max(0, Math.min(count, node.text.length));
+      if (shown !== node.shown) {
+        node.visible.textContent = node.text.slice(0, shown);
+        node.tail.textContent = node.text.slice(shown);
+        node.visible.classList.toggle('is-typing', shown < node.text.length);
+        node.shown = shown;
+      }
+      if (count < node.text.length) complete = false;
+      count -= node.text.length + 6;
     }
     if (complete) stopCertificateTyping();
     else certificateTypingFrame = requestAnimationFrame(frame);
   }
   certificateTypingFrame = requestAnimationFrame(frame);
 }
+/* Keep the previous frame visible while the next image decodes. */
+const pendingImages = new WeakMap();
+function switchImage(image, source, alt) {
+  image.alt = alt;
+  if (image.src === new URL(source, document.baseURI).href) return;
+  const container = image.parentElement;
+  let previous = container.querySelector('.outgoing-image');
+  pendingImages.delete(image);
+  if (reducedMotion.matches || !image.animate || !image.getClientRects().length) {
+    previous?.remove();
+    image.style.removeProperty('opacity');
+    image.src = source;
+    return;
+  }
+  if (image.complete && image.naturalWidth) {
+    previous?.remove();
+    previous = image.cloneNode();
+    previous.removeAttribute('id');
+    previous.removeAttribute('loading');
+    previous.style.removeProperty('opacity');
+    previous.classList.add('outgoing-image');
+    previous.alt = '';
+    image.before(previous);
+  }
+  image.style.opacity = '0';
+  image.src = source;
+  const request = image.decode();
+  pendingImages.set(image, request);
+  function reveal() {
+    if (pendingImages.get(image) !== request) return;
+    pendingImages.delete(image);
+    image.style.removeProperty('opacity');
+    if (reducedMotion.matches) {
+      previous?.remove();
+      return;
+    }
+    const options = {duration:320, easing:'cubic-bezier(.22,.7,.25,1)'};
+    image.animate([{opacity:0}, {opacity:1}], options);
+    if (previous) {
+      const fade = previous.animate([{opacity:1}, {opacity:0}], options);
+      fade.onfinish = () => previous.remove();
+    }
+  }
+  request.then(reveal, reveal);
+}
+
 function selectCertificate(index) {
   const count = certificateButtons.length;
   const selected = certificateButtons[(index + count) % count];
@@ -199,8 +268,7 @@ function selectCertificate(index) {
   document.querySelector('#certificate-valid-until').textContent = item.validUntil || '';
   if (certificateVisible) document.querySelector('#certificate-announcement').textContent = item.title + ' selected';
   const photo = document.querySelector('#certificate-photo');
-  photo.src = selected.querySelector('img').src;
-  photo.alt = item.title + ' certificate';
+  switchImage(photo, selected.querySelector('img').src, item.title + ' certificate');
   const viewport = document.querySelector('.certificate-thumbnails');
   if (viewport) {
     const frame = viewport.getBoundingClientRect();
@@ -311,7 +379,7 @@ if (designCarousel) {
       const distance = index - position;
       const magnitude = Math.abs(distance);
       const scale = Math.max(.56,1 - magnitude * .22);
-      const opacity = magnitude > 2.4 ? 0 : Math.max(.16,1 - magnitude * .28);
+      const opacity = Math.max(0, Math.min(1 - magnitude * .28, 2.5 - magnitude));
       card.style.transform = 'translate(-50%,-50%) translateX(' + (distance * 54) +
         '%) scale(' + scale + ')';
       card.style.opacity = String(opacity);
@@ -336,7 +404,7 @@ if (designCarousel) {
     frame = 0;
     const elapsed = lastFrameTime ? Math.min(50, time - lastFrameTime) : 16;
     lastFrameTime = time;
-    const easing = reducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 140);
+    const easing = reducedMotion.matches || drag?.moved ? 1 : 1 - Math.exp(-elapsed / 125);
     position += (target - position) * easing;
     if (Math.abs(target-position) < .002) position = target;
     renderLoop();
@@ -370,7 +438,9 @@ if (designCarousel) {
     track.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
       track.focus({preventScroll:true});
-      drag = {id:event.pointerId,x:event.clientX,base:position,moved:false};
+      clearTimeout(wheelTimer);
+      drag = {id:event.pointerId,x:event.clientX,base:position,moved:false,
+        unit:Math.max(100, track.clientWidth * .32)};
     });
     window.addEventListener('pointermove', event => {
       if (!drag || event.pointerId !== drag.id) return;
@@ -382,9 +452,7 @@ if (designCarousel) {
       }
       if (drag.moved) {
         event.preventDefault();
-        const unit = Math.max(100,track.clientWidth * .32);
-        position = target = drag.base - dx / unit;
-        renderLoop();
+        animateTo(drag.base - dx / drag.unit);
       }
     },{passive:false});
     function endDrag(event) {
@@ -394,7 +462,7 @@ if (designCarousel) {
       designCarousel.classList.remove('is-loop-dragging');
       if (moved) {
         suppressClick = true;
-        animateTo(Math.round(position));
+        animateTo(Math.round(target));
         setTimeout(() => { suppressClick = false; },120);
       }
     }
@@ -421,21 +489,6 @@ if (designCarousel) {
   }
 }
 
-const timelineCards = document.querySelectorAll('.technology-timeline .template-card');
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const timelineObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        timelineObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -24px 0px' });
-  timelineCards.forEach(card => {
-    card.classList.add('reveal-on-scroll');
-    timelineObserver.observe(card);
-  });
-}
 /* Track the section currently in view for the top navigation. */
 const sectionLinks = [...document.querySelectorAll('#links a[href^="#"]')];
 const navigationSections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
@@ -490,53 +543,58 @@ function scheduleNavigationUpdate() {
 window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
 window.addEventListener('resize', scheduleNavigationUpdate);
 updateCurrentSection();
-/* Section transitions use a different entrance for each type of content. */
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const motionGroups = [
-    ['.content-section > h2', 'wipe'],
-    ['.certificate-explorer', 'slide'],
-    ['.design-carousel', 'zoom'],
-    ['.academics-grid .template-card', 'rise'],
-    ['.personal-calendar-layout', 'focus']
-  ];
-  const entranceTargets = new WeakMap();
-  const entranceObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        (entranceTargets.get(entry.target) || entry.target).classList.add('motion-visible');
-        entranceObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
-  motionGroups.forEach(([selector, effect]) => {
-    document.querySelectorAll(selector).forEach((element, index) => {
-      element.dataset.motion = effect;
-      element.style.setProperty('--motion-delay', Math.min(index, 4) * 90 + 'ms');
-      element.classList.add('motion-ready');
-      const observationTarget = effect === 'wipe' ? element.parentElement : element;
-      entranceTargets.set(observationTarget, element);
-      entranceObserver.observe(observationTarget);
-    });
-  });
 
-  /* Reveal visible projects in sequence, including when scrolling on mobile. */
-  let nextProjectStart = 0;
-  const projectObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting);
+/* Replay entrances only after the entire section leaves the viewport.
+   Moving a card across the viewport edge cannot restart its own animation. */
+if ('IntersectionObserver' in window) {
+  const sections = document.querySelectorAll('.content-section, .site-footer');
+  const items = document.querySelectorAll([
+    '.content-section > h2', '.project-item', '.certificate-explorer',
+    '.design-carousel', '.academic-event', '.technology-timeline .template-card',
+    '.personal-month', '.personal-availability', '.footer-socials'
+  ].join(','));
+  const nextStart = new WeakMap();
+  let entrances;
+  function revealEntries(entries) {
     const now = performance.now();
-    visible.forEach(entry => {
-      const delay = Math.min(540, Math.max(0, nextProjectStart - now));
-      entry.target.style.setProperty('--motion-delay', delay + 'ms');
-      entry.target.classList.add('motion-visible');
-      nextProjectStart = now + delay + 180;
-      projectObserver.unobserve(entry.target);
+    for (const {target, isIntersecting, boundingClientRect} of entries) {
+      if (target.matches('section, footer')) {
+        if (!isIntersecting) {
+          target.style.setProperty('--entry-direction', boundingClientRect.top < 0 ? -1 : 1);
+          target.querySelectorAll('.motion-visible').forEach(item => {
+            item.classList.remove('motion-visible');
+            nextStart.delete(item.parentElement);
+          });
+        }
+        continue;
+      }
+      if (!isIntersecting || target.classList.contains('motion-visible')) continue;
+      const group = target.parentElement;
+      const delay = Math.min(480, Math.max(0, (nextStart.get(group) || 0) - now));
+      const interval = target.matches('.project-item') ? 150 : 90;
+      nextStart.set(group, now + delay + interval);
+      target.style.setProperty('--motion-delay', delay + 'ms');
+      target.classList.add('motion-visible');
+    }
+  }
+  function updateEntrances() {
+    entrances?.disconnect();
+    if (reducedMotion.matches) {
+      items.forEach(item => item.classList.remove('motion-visible'));
+      return;
+    }
+    // Exclude the sticky bar and the small gap above mobile anchor targets.
+    const topInset = Math.max(16, navigationHeader.offsetHeight) + 1;
+    entrances = new IntersectionObserver(revealEntries, {
+      rootMargin: '-' + topInset + 'px 0px -1px 0px'
     });
-  }, {threshold:0.12, rootMargin:'0px 0px -24px 0px'});
-  document.querySelectorAll('#projects .project-item').forEach(item => {
-    item.dataset.motion = 'rise';
-    item.classList.add('motion-ready');
-    projectObserver.observe(item);
-  });
+    sections.forEach(section => entrances.observe(section));
+    items.forEach(item => entrances.observe(item));
+  }
+  updateEntrances();
+  reducedMotion.addEventListener('change', updateEntrances);
+  if ('ResizeObserver' in window) new ResizeObserver(updateEntrances).observe(navigationHeader);
+  else compactNavigation.addEventListener('change', updateEntrances);
 }
 /* Account for the header growing when text is enlarged. */
 function updateHeaderHeight() {
@@ -558,8 +616,7 @@ if (comicReader && typeof comicReader.showModal === 'function') {
   let comicTrigger = null;
   function showComicPage(index) {
     comicIndex = Math.max(0, Math.min(comicPages.length - 1, index));
-    comicPage.src = comicPages[comicIndex];
-    comicPage.alt = 'UTS comic, page ' + (comicIndex + 1);
+    switchImage(comicPage, comicPages[comicIndex], 'UTS comic, page ' + (comicIndex + 1));
     comicCount.textContent = 'Page ' + (comicIndex + 1) + ' of ' + comicPages.length;
     comicPrev.disabled = comicIndex === 0;
     comicNext.disabled = comicIndex === comicPages.length - 1;
@@ -600,8 +657,7 @@ if (eventViewer && typeof eventViewer.showModal === 'function' && eventImages.le
   function showEventImage(index) {
     eventIndex = (index + eventImages.length) % eventImages.length;
     const image = eventImages[eventIndex].querySelector('img');
-    viewerImage.src = image.src;
-    viewerImage.alt = image.alt;
+    switchImage(viewerImage, image.src, image.alt);
     viewerCount.textContent = 'Image ' + (eventIndex + 1) + ' of ' + eventImages.length;
   }
   eventImages.forEach((button, index) => button.addEventListener('click', () => {

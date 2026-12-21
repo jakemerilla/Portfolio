@@ -12,6 +12,16 @@
   let today = iso(manilaNow());
   let selected = today;
   let month = selected.slice(0, 7);
+  let selectedButton;
+  const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const fade = {duration:280, easing:'cubic-bezier(.22,.7,.25,1)'};
+
+  function updateDateLabel() {
+    dateLabel.textContent = format(dateObject(selected), {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+    if (selectedButton && !reducedMotion?.matches) {
+      dateLabel.animate?.([{opacity:.4, translate:'0 4px'}, {opacity:1, translate:'0 0'}], fade);
+    }
+  }
 
   function updateStatus() {
     const manila = manilaNow();
@@ -32,8 +42,10 @@
   }
   function render() {
     const first = dateObject(month + '-01');
+    const previousHeight = days.offsetHeight;
+    days.getAnimations?.().forEach(animation => animation.cancel());
     monthLabel.textContent = format(first, {month:'long', year:'numeric'});
-    dateLabel.textContent = format(dateObject(selected), {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+    updateDateLabel();
     days.replaceChildren();
     for (let i = 0; i < first.getUTCDay(); i++) {
       const blank = document.createElement('span');
@@ -49,13 +61,25 @@
       button.textContent = String(day);
       button.setAttribute('aria-label', format(date, {weekday:'long', month:'long', day:'numeric', year:'numeric'}) + ', available 2 to 5 PM');
       button.setAttribute('aria-pressed', String(value === selected));
+      if (value === selected) selectedButton = button;
       if (value === today) button.setAttribute('aria-current', 'date');
       button.addEventListener('click', () => {
+        if (value === selected) return;
+        selectedButton.setAttribute('aria-pressed', 'false');
+        selectedButton = button;
+        selectedButton.setAttribute('aria-pressed', 'true');
         selected = value;
-        render();
-        days.querySelector('[aria-pressed="true"]')?.focus();
+        updateDateLabel();
       });
       days.append(button);
+    }
+    if (previousHeight && !reducedMotion?.matches && days.animate) {
+      const newHeight = days.offsetHeight;
+      monthLabel.animate([{opacity:.35}, {opacity:1}], fade);
+      days.animate([{opacity:.4, translate:'0 5px'}, {opacity:1, translate:'0 0'}], fade);
+      if (newHeight !== previousHeight) {
+        days.animate([{height:previousHeight + 'px'}, {height:newHeight + 'px'}], fade);
+      }
     }
   }
   function move(amount) {
