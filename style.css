@@ -1659,6 +1659,114 @@ img[src$="basic-computer-literacy-excellence.svg"] {
 @media (prefers-reduced-motion: reduce) {
   .site-header #links a { transition: none; }
 }
+
+/* Navigation floats above the page as a right-side panel. */
+html { scrollbar-gutter: stable; }
+html.nav-overlay-open { overflow: hidden; }
+.site-header {
+  position: fixed;
+  inset: 0 0 auto auto;
+  width: 0;
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: block;
+  pointer-events: none;
+  z-index: 1000;
+}
+.site-header #menu {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #68404e;
+  border-radius: 12px;
+  background: #21191e;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: auto;
+  z-index: 3;
+  box-shadow: 0 4px 16px #0005;
+}
+.site-header #menu:hover { background: #38202a; border-color: #c74d6b; }
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: #0009;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s;
+}
+.site-header #links,
+.site-header #links.open {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(360px, calc(100vw - 32px));
+  min-width: 0;
+  height: 100dvh;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: max(84px, calc(env(safe-area-inset-top) + 68px)) 20px max(24px, env(safe-area-inset-bottom));
+  background: #191518;
+  border: 0;
+  border-left: 1px solid #49323b;
+  border-radius: 0;
+  box-shadow: -12px 0 36px #0005;
+  text-align: left;
+  overflow-y: auto;
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .3s cubic-bezier(.2,.75,.25,1), visibility .3s;
+  z-index: 2;
+}
+.site-header.is-nav-open #links {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+.site-header.is-nav-open .nav-backdrop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.nav-panel-title {
+  margin: 0 0 14px;
+  padding: 0 14px;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: left;
+}
+.site-header #links a,
+.site-header #links a:first-child {
+  justify-content: flex-start;
+  min-height: 48px;
+  padding: 12px 14px;
+  text-align: left;
+  white-space: normal;
+}
+main > section { scroll-margin-top: 16px; }
+@media (min-width: 761px) {
+  .hero { min-height: 100svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header #links, .site-header #links.open, .nav-backdrop { transition: none; }
+}
 @media (max-width: 760px) {
   #academics .academic-event { grid-template-columns: minmax(0, 1fr); }
 }
