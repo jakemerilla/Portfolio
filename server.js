@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
     const file = path.resolve(root, relative);
     const ext = path.extname(file).toLowerCase();
     const permitted = /^(index\.html|style\.css|main\.js|personal-calendar\.js|[\w-]+\.png)$/.test(relative) ||
-      /^ImportantFile\/(fonts|inspiration|certificates|graphic-design)\/[\w.-]+$/.test(relative);
+      /^ImportantFile\/(fonts|inspiration|certificates|graphic-design|events)\/[\w.-]+$/.test(relative);
     if (!permitted || !mime[ext] || !file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       res.writeHead(404); return res.end('Not found');
     }

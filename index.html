@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jake O. Merilla | Portfolio</title>
 <meta name="description" content="Personal portfolio of Jake O. Merilla, BSIT-1A student.">
-<link rel="stylesheet" href="style.css?v=project-stagger">
-<script defer src="main.js?v=project-stagger"></script>
+<link rel="stylesheet" href="style.css?v=hubog-event">
+<script defer src="main.js?v=hubog-event"></script>
 <script defer src="personal-calendar.js?v=1"></script>
 </head>
 <body>
@@ -152,11 +152,43 @@
 <section id="academics" class="content-section">
 <h2>Academics</h2>
 <div class="academics-grid">
-<article class="template-card"><h3>Event</h3><p>Academic events, seminars, and workshops.</p></article>
+<article class="template-card academic-event">
+  <div class="event-gallery">
+    <button type="button" class="event-highlight" data-event-image="0" aria-label="View HUBOG 2026 group photo">
+      <img src="ImportantFile/events/hubog-2026-highlight.jpg" alt="HUBOG 2026 group photo at the University of Camarines Norte" loading="lazy">
+    </button>
+    <div class="event-thumbnails" aria-label="Supporting event images">
+      <button type="button" data-event-image="1" aria-label="View HUBOG presentation photo"><img src="ImportantFile/events/hubog-2026-presentation.jpg" alt="HUBOG presentation" loading="lazy"></button>
+      <button type="button" data-event-image="2" aria-label="View HUBOG event photo"><img src="ImportantFile/events/hubog-2026-photo.jpg" alt="HUBOG event display" loading="lazy"></button>
+      <button type="button" data-event-image="3" aria-label="View Best Presenter award"><img src="ImportantFile/events/hubog-2026-artwork.png" alt="HUBOG 2026 Best Presenter award" loading="lazy"></button>
+    </div>
+  </div>
+  <div class="event-details">
+    <span class="template-meta">Event</span>
+    <h3>HUBOG 2026</h3>
+    <p>The Art of Shaping Digital Worlds</p>
+    <p><time datetime="2026-11-13">November 13, 2026</time><br>University of Camarines Norte Main Campus, Daet, Camarines Norte</p>
+    <p>Recognized as Best Presenter during HUBOG 2026.</p>
+  </div>
+</article>
 <article class="template-card"><h3>Leadership</h3><p>Leadership roles and contributions to student activities.</p></article>
 <article class="template-card"><h3>Skills</h3><p>Technical and interpersonal skills developed through coursework.</p></article>
 </div>
 </section>
+<dialog id="event-viewer" aria-labelledby="event-viewer-title">
+  <div class="comic-reader-content event-viewer-content">
+    <div class="comic-reader-header">
+      <h2 id="event-viewer-title">HUBOG 2026</h2>
+      <button type="button" id="event-close" aria-label="Close event viewer">×</button>
+    </div>
+    <img id="event-viewer-image" src="ImportantFile/events/hubog-2026-highlight.jpg" alt="HUBOG 2026 group photo">
+    <div class="comic-reader-controls">
+      <button type="button" id="event-prev" aria-label="Previous event image">‹</button>
+      <span id="event-count" aria-live="polite">Image 1 of 4</span>
+      <button type="button" id="event-next" aria-label="Next event image">›</button>
+    </div>
+  </div>
+</dialog>
 <section id="web-technologies" class="content-section">
 <h2>What I have learned so far</h2>
 <div class="technology-timeline">

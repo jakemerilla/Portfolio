@@ -528,3 +528,38 @@ if (comicReader && typeof comicReader.showModal === 'function') {
     if (comicTrigger && comicTrigger.isConnected) comicTrigger.focus();
   });
 }
+
+/* Browse the featured academic event and its supporting images. */
+const eventViewer = document.querySelector('#event-viewer');
+const eventImages = [...document.querySelectorAll('[data-event-image]')];
+if (eventViewer && typeof eventViewer.showModal === 'function' && eventImages.length) {
+  const viewerImage = document.querySelector('#event-viewer-image');
+  const viewerCount = document.querySelector('#event-count');
+  let eventIndex = 0;
+  let eventTrigger = null;
+  function showEventImage(index) {
+    eventIndex = (index + eventImages.length) % eventImages.length;
+    const image = eventImages[eventIndex].querySelector('img');
+    viewerImage.src = image.src;
+    viewerImage.alt = image.alt;
+    viewerCount.textContent = 'Image ' + (eventIndex + 1) + ' of ' + eventImages.length;
+  }
+  eventImages.forEach((button, index) => button.addEventListener('click', () => {
+    eventTrigger = button;
+    showEventImage(index);
+    eventViewer.showModal();
+  }));
+  document.querySelector('#event-close').addEventListener('click', () => eventViewer.close());
+  document.querySelector('#event-prev').addEventListener('click', () => showEventImage(eventIndex - 1));
+  document.querySelector('#event-next').addEventListener('click', () => showEventImage(eventIndex + 1));
+  eventViewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showEventImage(eventIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  eventViewer.addEventListener('click', event => {
+    if (event.target === eventViewer) eventViewer.close();
+  });
+  eventViewer.addEventListener('close', () => eventTrigger?.focus());
+}
