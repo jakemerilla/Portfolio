@@ -105,36 +105,34 @@ if ('ResizeObserver' in window) {
   laceObserver.observe(card);
 }
 hanging.addEventListener('animationend', e => { if (e.animationName === 'dropIn') hanging.classList.remove('intro-drop'); });
-const certificateExamples = {
+const certificates = {
   cssnc2: {
     title:'Computer Systems Servicing NC II',
     description:'TESDA’s Computer Systems Servicing NC II recognizes skills in installing and configuring computer systems, setting up computer networks and servers, and maintaining and repairing computer systems and networks.',
     provider:'Technical Education and Skills Development Authority (TESDA)',
-    date:'January 9, 2026', validUntil:'January 8, 2031',
-    image:'ImportantFile/certificates/tesda-computer-systems-servicing-ncii.svg'
+    date:'January 9, 2026', validUntil:'January 8, 2031'
   },
   completion: {
     title:'Computer Literacy Program',
     description:'This certificate recognizes completion of the 28-hour Computer Literacy Program, covering Windows, Microsoft Office, printing, design, animation and basic PC troubleshooting.',
     provider:'C.A.B. Industrial Technical Institute Inc. and Ralmex Opportunity Skills Development Services',
-    date:'June 9, 2024',
-    image:'ImportantFile/certificates/computer-literacy-completion.svg'
+    date:'June 9, 2024'
   },
   excellence: {
     title:'Basic Computer Literacy Excellence',
     description:'This Certificate of Excellence recognizes a top student in the Basic Computer Literacy 2024 batch at CITI Training Center.',
     provider:'C.A.B. Industrial Technical Institute Inc. and Ralmex Opportunity Skills Development Services',
-    date:'June 9, 2024',
-    image:'ImportantFile/certificates/basic-computer-literacy-excellence.svg'
+    date:'June 9, 2024'
   },
   bestpresenter: {
     title:'HUBOG 2026 Best Presenter',
     description:'This award recognizes exceptional presentation, creativity and dedication during HUBOG 2026 at the University of Camarines Norte.',
     provider:'HUBOG 2026, University of Camarines Norte',
-    date:'November 13, 2026',
-    image:'ImportantFile/certificates/hubog-2026-best-presenter-transparent.png'
+    date:'November 13, 2026'
   }
 };
+const certificateButtons = [...document.querySelectorAll('[data-certificate]')];
+let certificateIndex = 0;
 let certificateVisible = false;
 let certificateTypingFrame = 0;
 let certificateTypingNodes = [];
@@ -183,12 +181,15 @@ function typeCertificateText() {
   }
   certificateTypingFrame = requestAnimationFrame(frame);
 }
-function selectCertificate(key) {
-  const item = certificateExamples[key];
+function selectCertificate(index) {
+  const count = certificateButtons.length;
+  const selected = certificateButtons[(index + count) % count];
+  const item = certificates[selected.dataset.certificate];
   if (!item) return;
+  certificateIndex = certificateButtons.indexOf(selected);
   stopCertificateTyping();
-  document.querySelectorAll('[data-certificate]').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.certificate === key));
+  certificateButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button === selected));
   });
   document.querySelector('#certificate-title').textContent = item.title;
   document.querySelector('#certificate-definition').textContent = item.description;
@@ -198,11 +199,10 @@ function selectCertificate(key) {
   document.querySelector('#certificate-valid-until').textContent = item.validUntil || '';
   if (certificateVisible) document.querySelector('#certificate-announcement').textContent = item.title + ' selected';
   const photo = document.querySelector('#certificate-photo');
-  photo.src = item.image;
+  photo.src = selected.querySelector('img').src;
   photo.alt = item.title + ' certificate';
-  const selected = document.querySelector('[data-certificate="' + key + '"]');
   const viewport = document.querySelector('.certificate-thumbnails');
-  if (selected && viewport) {
+  if (viewport) {
     const frame = viewport.getBoundingClientRect();
     const button = selected.getBoundingClientRect();
     const vertical = getComputedStyle(viewport).flexDirection === 'column';
@@ -220,10 +220,12 @@ function selectCertificate(key) {
   }
   typeCertificateText();
 }
-document.querySelectorAll('[data-certificate]').forEach(button => {
-  button.addEventListener('click', () => selectCertificate(button.dataset.certificate));
+certificateButtons.forEach((button, index) => {
+  button.addEventListener('click', () => selectCertificate(index));
 });
-selectCertificate('cssnc2');
+document.querySelector('#certificate-previous').addEventListener('click', () => selectCertificate(certificateIndex - 1));
+document.querySelector('#certificate-next').addEventListener('click', () => selectCertificate(certificateIndex + 1));
+selectCertificate(0);
 const certificateSection = document.querySelector('#certificates');
 if ('IntersectionObserver' in window) {
   const certificateObserver = new IntersectionObserver(entries => {
@@ -282,7 +284,6 @@ certificatePreview.addEventListener('pointercancel', resetCertificateTilt);
 reducedMotion.addEventListener('change', resetCertificateTilt);
 canHover.addEventListener('change', resetCertificateTilt);
 
-
 /* Seamless gallery adapted from the supplied CodePen loop.
    Sources: https://codepen.io/tommyho and https://codepen.io/GreenSock/pen/qBqEZKg
    Position is scrubbed smoothly without pinning or hijacking page scrolling. */
@@ -290,13 +291,9 @@ const designCarousel = document.querySelector('.design-carousel');
 if (designCarousel) {
   const track = designCarousel.querySelector('.design-carousel-track');
   const sources = [...track.querySelectorAll('.gallery-card')];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const spacing = 0.1;
-  const snap = snapToStep(spacing);
   const slots = new Map();
   let position = 0, target = 0, frame = 0, drag = null, suppressClick = false;
   let wheelTimer, lastFrameTime = 0;
-  function snapToStep(step) { return value => Math.round(value / step) * step; }
   function sourceIndex(index) { return ((index % sources.length) + sources.length) % sources.length; }
   function renderLoop() {
     const middle = Math.round(position);
@@ -321,6 +318,10 @@ if (designCarousel) {
       card.style.visibility = opacity ? 'visible' : 'hidden';
       card.style.zIndex = String(100 - Math.round(magnitude * 20));
       const link = card.querySelector('a');
+      // Keep keyboard focus out of slides that are about to be hidden.
+      if (index !== middle && card.contains(document.activeElement)) {
+        track.focus({preventScroll:true});
+      }
       link.tabIndex = index === middle ? 0 : -1;
       card.setAttribute('aria-hidden',String(index !== middle));
       card.dataset.loopIndex = String(index);
@@ -335,7 +336,7 @@ if (designCarousel) {
     frame = 0;
     const elapsed = lastFrameTime ? Math.min(50, time - lastFrameTime) : 16;
     lastFrameTime = time;
-    const easing = reduced.matches ? 1 : 1 - Math.exp(-elapsed / 140);
+    const easing = reducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 140);
     position += (target - position) * easing;
     if (Math.abs(target-position) < .002) position = target;
     renderLoop();
@@ -393,7 +394,7 @@ if (designCarousel) {
       designCarousel.classList.remove('is-loop-dragging');
       if (moved) {
         suppressClick = true;
-        animateTo(snap(Math.round(position) * spacing) / spacing);
+        animateTo(Math.round(position));
         setTimeout(() => { suppressClick = false; },120);
       }
     }
@@ -407,6 +408,7 @@ if (designCarousel) {
       }
     });
     track.addEventListener('wheel', event => {
+      if (event.ctrlKey || event.metaKey) return;
       // Vertical wheel scrolling controls the loop once the gallery has focus.
       if (!track.contains(document.activeElement) && !event.shiftKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
       event.preventDefault();
@@ -419,23 +421,8 @@ if (designCarousel) {
   }
 }
 
-
-const certificateViewport = document.querySelector('.certificate-thumbnails');
-const certificateButtons = [...document.querySelectorAll('[data-certificate]')];
-if (certificateViewport && certificateButtons.length) {
-  let certificateIndex = 0;
-  function moveCertificate(direction) {
-    certificateIndex = (certificateIndex + direction + certificateButtons.length) % certificateButtons.length;
-    const button = certificateButtons[certificateIndex];
-    selectCertificate(button.dataset.certificate);
-  }
-  certificateButtons.forEach((button,index) => button.addEventListener('click', () => { certificateIndex = index; }));
-  document.querySelector('#certificate-previous').onclick = () => moveCertificate(-1);
-  document.querySelector('#certificate-next').onclick = () => moveCertificate(1);
-}
-
 const timelineCards = document.querySelectorAll('.technology-timeline .template-card');
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const timelineObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -552,12 +539,11 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   });
 }
 /* Account for the header growing when text is enlarged. */
-const pageHeader = document.querySelector('.site-header');
 function updateHeaderHeight() {
-  document.documentElement.style.setProperty('--header-height', pageHeader.offsetHeight + 'px');
+  document.documentElement.style.setProperty('--header-height', navigationHeader.offsetHeight + 'px');
 }
 updateHeaderHeight();
-if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(pageHeader);
+if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(navigationHeader);
 else window.addEventListener('resize', updateHeaderHeight);
 
 /* The comic is a single gallery entry with a separate page viewer. */
@@ -567,7 +553,7 @@ if (comicReader && typeof comicReader.showModal === 'function') {
   const comicCount = document.querySelector('#comic-count');
   const comicPrev = document.querySelector('#comic-prev');
   const comicNext = document.querySelector('#comic-next');
-  const comicPages = [1, 2, 3, 4].map(n => 'ImportantFile/graphic-design/uts-comic-' + n + '.png');
+  const comicPages = [1, 2, 3, 4].map(n => 'ImportantFile/graphic-design/uts-comic/page-' + n + '.png');
   let comicIndex = 0;
   let comicTrigger = null;
   function showComicPage(index) {

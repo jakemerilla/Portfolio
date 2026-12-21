@@ -4,8 +4,6 @@ body{margin:0;background:#101010;color:#f4f5fa;font:16px/1.65 "Segoe UI",Arial,s
 a{color:inherit;text-decoration:none}
 .site-header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
 .site-header{height:84px;background:#101010;position:relative;z-index:2}
-.logo{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:-.05em}
-.monogram{display:grid;place-items:center;width:38px;height:38px;border:1px solid #6d001a;border-radius:12px;color:#c74d6b;font-size:15px;letter-spacing:0;background:#1b1719}
 nav{display:flex;gap:32px;align-items:center;font-size:15px;color:#c6bfc2}
 nav a:hover,nav a:first-child{color:white}
 nav a:first-child{background:#1b1719;border-radius:24px;padding:6px 16px}
@@ -25,12 +23,8 @@ h1 span,.roles strong{background:linear-gradient(105deg,#c74d6b,#c74d6b 65%,#c74
 .cursor{height:1em;width:2px;background:#c74d6b;animation:blink 1s steps(2,start) infinite}
 @keyframes blink{to{opacity:0}}
 .intro p,.content-section p{color:var(--muted);max-width:550px;font-size:clamp(16px,1.3vw,20px)}
-.cta{display:inline-flex;gap:22px;align-items:center;margin-top:16px;padding:12px 24px;background:linear-gradient(110deg,#6d001a,#6d001a);border-radius:12px;font-weight:650;transition:transform .2s}
-.cta:hover{transform:translateY(-3px)}
-.card-stage{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:450px}
-.lanyard{position:absolute;bottom:calc(50% + 155px);width:23px;height:100vh;background:repeating-linear-gradient(0deg,#1b1719 0 10px,#35272d 11px 13px);border-inline:3px solid #101010;transform:rotate(3deg);transform-origin:bottom center}
-.id-card{position:relative;width:min(280px,90%);padding:14px;border:1px solid #35272d;border-radius:18px;background:linear-gradient(145deg,#1b1719,#1b1719 70%);box-shadow:0 24px 65px #0008,0 0 45px #3ba7ff20;transform-origin:50% -30px;animation:swing 5s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.card-stage{display:flex;flex-direction:column;align-self:stretch;align-items:center;justify-content:center}
+.id-card{position:relative;width:100%;padding:14px;border:1px solid #35272d;border-radius:18px;background:linear-gradient(145deg,#1b1719,#1b1719 70%);box-shadow:0 24px 65px #0008,0 0 45px #3ba7ff20;cursor:default}
 .card-top,.card-info{display:flex;align-items:center;justify-content:space-between}
 .card-top{font-size:10px;letter-spacing:.15em;color:#c6bfc2;font-weight:700;margin:0 2px 10px}
 .chip{width:24px;height:9px;border-radius:6px;background:#101010;border:1px solid #35272d}
@@ -54,78 +48,52 @@ nav.open{display:flex}
 .hero{min-height:auto;grid-template-columns:1fr;gap:8px;padding-top:30px;padding-bottom:38px}
 .intro{padding:12px 0}
 h1{font-size:clamp(52px,13vw,85px)}
-.card-stage{min-height:350px;overflow:hidden;padding-top:28px}
-.id-card{width:205px;padding:10px}
-.card-info b{font-size:18px}
-.lanyard{display:none}
 .content-section{padding-block:45px}
 footer{gap:12px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
-.id-card{cursor:grab;touch-action:none;user-select:none}
-.id-card img,.id-card svg{pointer-events:none;-webkit-user-drag:none}
-.card-stage.controlled .id-card{animation:none}
-.card-stage.dragging .id-card{cursor:grabbing}
-.card-stage.controlled .lanyard{transform:translateX(var(--pull,0px)) rotate(3deg)}
-@media(max-width:760px){.card-stage{overflow:visible}.hero{overflow:hidden}}
+.id-card img{pointer-events:none;-webkit-user-drag:none}
 
-/* Original printed straps, cropped from the supplied lace design. */
-.hanging{position:relative;width:min(280px,90%)}
-.hanging .id-card{width:100%}
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-  display:block;position:absolute;left:50%;bottom:calc(100% - 12px);top:auto;
-  width:84px;height:65vh;background:none;border:0;
-  transform:translateX(-50%);transform-origin:bottom center;pointer-events:none
+/* Keep both printed straps and the ID attached throughout the drop and swing. */
+.hanging{
+  position:relative;
+  transform-origin:50% -200px;
+  animation:idSwing 5s ease-in-out infinite
 }
-.lanyard:before,.lanyard:after{
-  content:"";position:absolute;bottom:0;width:22px;height:100%;
-  background-size:100% 100%;background-repeat:no-repeat;
-  box-shadow:2px 1px 5px #0007;transform-origin:bottom center
+.hanging.intro-drop{animation:dropIn 1.1s cubic-bezier(.22,.8,.3,1) both}
+@keyframes idSwing{
+  0%,100%{transform:rotate(-1.5deg)}
+  50%{transform:rotate(1.5deg)}
 }
-.lanyard:before{left:calc(50% - 20px);background-image:url(lace-blue.png);transform:rotate(-8deg)}
-.lanyard:after{right:calc(50% - 20px);background-image:url(lace-red.png);transform:rotate(8deg)}
-.card-stage.controlled .hanging .lanyard{
-  transform:translateX(calc(-50% + var(--pull,0px))) rotate(3deg)
+@keyframes dropIn{
+  0%{transform:translateY(var(--drop-distance,-60vh));opacity:1}
+  62%{transform:translateY(10px) rotate(1deg);opacity:1}
+  82%{transform:translateY(-5px) rotate(-1deg)}
+  100%{transform:translateY(0) rotate(0)}
 }
-@media(max-width:760px){
-  .hanging{width:min(205px,90%);padding-top:120px}
-  .hanging .id-card{width:100%}
-  .hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-    bottom:auto;top:0;height:130px
-  }
-  .card-stage{padding-top:0}
+.hanging .lanyard{
+  position:absolute;left:50%;bottom:calc(100% - 4px);
+  width:50px;height:0;transform:translateX(-50%);pointer-events:none
 }
-
-
-.lanyard:before,.lanyard:after{background-size:100% auto;background-repeat:repeat-y}
-
-/* Show both complete printed strips above the ID. */
-.card-stage{min-height:570px}
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-  width:min(440px,150%);height:auto;left:50%;top:auto;
-  bottom:calc(100% + 48px);background:none;border:0;
-  transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;
-  filter:drop-shadow(0 4px 6px #0008)
+.hanging .lanyard:before,.hanging .lanyard:after{
+  content:"";position:absolute;bottom:0;width:16px;height:var(--strap-length,50vh);
+  transform-origin:bottom center;background-size:100% auto;
+  background-position:center bottom;background-repeat:no-repeat
 }
-.lanyard img{display:block;width:100%;height:auto;border-radius:2px}
-.lanyard:before,.lanyard:after{
-  width:16px;height:50px;top:100%;bottom:auto;box-shadow:none;
-  background-image:none;background-color:#35272d;transform-origin:top center
+.hanging .lanyard:before{
+  left:3px;transform:rotate(-12deg);background-image:url("../ImportantFile/lanyard/ccms-blue.png")
 }
-.lanyard:before{left:32%;transform:rotate(-26deg)}
-.lanyard:after{right:32%;transform:rotate(26deg)}
-.card-stage.controlled .hanging .lanyard{
-  transform:translateX(calc(-50% + var(--pull,0px))) rotate(3deg)
+.hanging .lanyard:after{
+  right:3px;transform:rotate(12deg);background-image:url("../ImportantFile/lanyard/bsit-red.png")
 }
-@media(max-width:760px){
-  .card-stage{padding-top:110px;min-height:0}
-  .hanging{padding-top:0}
-  .hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-    width:min(340px,145%);top:auto;bottom:calc(100% + 35px)
-  }
-  .lanyard:before,.lanyard:after{height:38px;width:12px}
+.lace-clip{
+  position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
+  width:38px;height:8px;border-radius:4px;background:linear-gradient(90deg,#252830,#737c88,#252830);
+  border:1px solid #555d66
 }
+.hanging .card-top{justify-content:flex-start;letter-spacing:0;line-height:1.25;gap:10px}
+.hanging .card-top .chip{margin-left:auto;flex:none}
 
 .project-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin:26px 0;max-width:900px}
 .project-link{display:flex;flex-direction:column;gap:8px;padding:24px;background:#1b1719;border:1px solid #35272d;border-radius:16px;transition:transform .2s,border-color .2s}
@@ -133,187 +101,6 @@ footer{gap:12px;font-size:12px}
 .project-link small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
 .project-link strong{font-size:23px;line-height:1.25}
 .project-link span{color:#c74d6b;margin-top:8px}
-
-/* Neck loop with the original printed straps facing forward. */
-.hanging{padding-top:260px}
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-  display:block;position:absolute;top:0;bottom:auto;left:50%;
-  width:245px;max-width:130%;height:260px;gap:0;
-  transform:translateX(-50%);filter:drop-shadow(2px 4px 4px #0008)
-}
-.lanyard svg{display:block;width:100%;height:100%;overflow:visible}
-.lanyard:before,.lanyard:after{content:none}
-.card-stage.controlled .hanging .lanyard{
-  transform:translateX(calc(-50% + var(--pull,0px))) rotate(3deg);
-  transform-origin:bottom center
-}
-.card-stage{min-height:0}
-@media(max-width:760px){
-  .card-stage{padding-top:0}
-  .hanging{padding-top:180px}
-  .hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-    width:175px;height:180px;top:0;bottom:auto
-  }
-}
-
-/* A straight hanging lanyard. Printed images retain their native proportions. */
-.hanging{padding-top:0}
-.card-stage{align-self:stretch;padding-top:150px}
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-  position:absolute;left:50%;top:auto;bottom:calc(100% - 4px);
-  width:max-content;max-width:none;height:auto;
-  display:flex;flex-direction:row;align-items:flex-start;gap:0;
-  transform:translateX(-50%);background:none;border:0;filter:drop-shadow(2px 3px 3px #0009)
-}
-.lanyard img{display:block;width:12px;height:auto;max-width:none;border-radius:0}
-.lanyard img:nth-child(2){margin-top:0}
-.lace-clip{
-  position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
-  width:20px;height:16px;border-radius:4px;background:linear-gradient(90deg,#252830,#737c88,#252830);
-  border:1px solid #555d66
-}
-.lanyard:before,.lanyard:after{content:none}
-.card-stage.controlled .hanging .lanyard{
-  transform:translateX(calc(-50% + var(--pull,0px))) rotate(3deg)
-}
-@media(max-width:760px){
-  .card-stage{padding-top:205px}
-  .hanging{padding-top:0}
-  .lanyard img{width:10px}
-}
-
-.hanging .lanyard:before{
-  content:"";position:absolute;bottom:100%;top:auto;left:0;right:auto;
-  width:100%;height:100vh;transform:none;box-shadow:none;
-  background:repeating-linear-gradient(0deg,#15151a 0 5px,#29252b 6px 7px)
-}
-
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{gap:8px}
-.lace-clip{width:38px}
-@media(max-width:760px){
-  .hanging .lanyard,.card-stage.controlled .hanging .lanyard{gap:6px}
-  .lace-clip{width:30px}
-}
-
-/* Two angled straps run off the top of the page. */
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{
-  width:40px;height:0;bottom:calc(100% - 4px);top:auto;
-  display:block;gap:0;filter:drop-shadow(2px 3px 3px #0008)
-}
-.lanyard img{display:none}
-.hanging .lanyard:before,.hanging .lanyard:after{
-  content:"";position:absolute;top:auto;bottom:0;width:16px;height:110vh;
-  transform-origin:bottom center;box-shadow:1px 0 2px #0008;
-  background-size:100% auto;background-position:bottom;background-repeat:repeat-y
-}
-.hanging .lanyard:before{
-  left:3px;right:auto;transform:rotate(-12deg);background-image:url(lace-blue.png)
-}
-.hanging .lanyard:after{
-  right:3px;left:auto;transform:rotate(12deg);background-image:url(lace-red.png)
-}
-.hero{overflow:hidden}
-@media(max-width:760px){
-  .hanging .lanyard:before,.hanging .lanyard:after{width:13px}
-  .hanging .lanyard:before{left:6px}
-  .hanging .lanyard:after{right:6px}
-}
-
-.hanging .lanyard:after{
-  background-image:url(lace-red-corrected.png);
-  background-size:100% auto
-}
-
-/* The lace and ID move together as one suspended piece. */
-.hanging{
-  width:min(320px,95%);
-  transform-origin:50% -200px;
-  animation:idSwing 5s ease-in-out infinite
-}
-.hanging.intro-drop{
-  animation:dropIn 1.1s cubic-bezier(.22,.8,.3,1) both
-}
-@keyframes dropIn{
-  0%{transform:translateY(-140px) rotate(-5deg);opacity:0}
-  65%{transform:translateY(12px) rotate(2deg);opacity:1}
-  85%{transform:translateY(-5px) rotate(-1deg)}
-  100%{transform:translateY(0) rotate(0)}
-}
-@keyframes idSwing{
-  0%,100%{transform:rotate(-1.5deg)}
-  50%{transform:rotate(1.5deg)}
-}
-.hanging .id-card{animation:none}
-.card-stage.controlled .hanging{animation:none}
-.card-stage.controlled .hanging .lanyard{transform:translateX(-50%)}
-@media(max-width:760px){
-  .hanging{width:min(230px,95%)}
-}
-@media(prefers-reduced-motion:reduce){
-  .hanging,.hanging.intro-drop{animation:none}
-}
-
-/* One continuous print per strap, suspended from the navbar. */
-.hanging .lanyard:before,.hanging .lanyard:after{
-  height:var(--strap-length,50vh);
-  background-size:100% 100%;
-  background-repeat:no-repeat;
-  background-position:center bottom
-}
-.site-header{position:relative;z-index:5}
-@keyframes dropIn{
-  0%{transform:translateY(var(--drop-distance,-60vh));opacity:1}
-  62%{transform:translateY(10px) rotate(1deg);opacity:1}
-  82%{transform:translateY(-5px) rotate(-1deg)}
-  100%{transform:translateY(0) rotate(0)}
-}
-
-.hanging{width:min(285px,95%)}
-.hanging .lanyard:before,.hanging .lanyard:after{width:14px}
-@media(max-width:760px){
-  .hanging{width:min(205px,95%)}
-  .hanging .lanyard:before,.hanging .lanyard:after{width:11px}
-}
-
-/* Keep the typography in proportion with the smaller ID. */
-.hero h1{font-size:clamp(52px,6.7vw,108px)}
-.hero .roles{font-size:clamp(18px,1.9vw,30px)}
-.hero .intro p{font-size:clamp(15px,1.15vw,18px)}
-.hanging .card-info b{font-size:20px}
-.hanging .card-info span,.hanging .card-top{font-size:10px}
-@media(max-width:760px){
-  .hero h1{font-size:clamp(46px,11.5vw,75px)}
-  .hanging .card-info b{font-size:17px}
-}
-
-@media(min-width:761px){
-  .card-stage{padding-top:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
-}
-
-.hanging .card-top{font-size:10px;letter-spacing:.035em;gap:6px}
-.portrait:has(.university-logo){background:#f8f8f8}
-.portrait .university-logo{
-  display:block;width:75%;height:auto;max-height:85%;object-fit:contain;
-  border-radius:0;justify-self:center;align-self:center
-}
-
-.hanging .card-top{justify-content:flex-start;gap:8px;min-height:32px}
-.school-mark{width:30px;height:30px;object-fit:contain;flex:none;border-radius:50%}
-.hanging .card-top .chip{margin-left:auto;flex:none}
-
-.hanging .card-top{
-  min-height:44px;gap:10px;font-size:11px;line-height:1.25;
-  letter-spacing:0
-}
-.hanging .school-mark{
-  width:42px;height:42px;object-fit:contain;
-  border-radius:0;clip-path:none;flex:0 0 42px
-}
-@media(max-width:760px){
-  .hanging .card-top{font-size:10px;gap:7px}
-  .hanging .school-mark{width:34px;height:34px;flex-basis:34px}
-  .hanging .card-top .chip{display:none}
-}
 
 .project-link{padding:0;overflow:hidden;gap:0}
 .project-link img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:0;border-bottom:1px solid #35272d}
@@ -359,66 +146,6 @@ dd{margin:0 0 10px;color:var(--muted)}
   .portfolio-index{padding-block:20px}
 }
 
-/* Wider straps make the printed designs easier to see. */
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{width:60px}
-.hanging .lanyard:before,.hanging .lanyard:after{width:24px}
-.hanging .lanyard:before{left:3px}
-.hanging .lanyard:after{right:3px}
-.lace-clip{width:58px}
-@media(max-width:760px){
-  .hanging .lanyard,.card-stage.controlled .hanging .lanyard{width:46px}
-  .hanging .lanyard:before,.hanging .lanyard:after{width:18px}
-  .hanging .lanyard:before{left:3px}
-  .hanging .lanyard:after{right:3px}
-  .lace-clip{width:44px}
-}
-
-/* Scale the original prints proportionally without repeating them. */
-.hanging .lanyard:before,.hanging .lanyard:after{
-  background-size:100% auto;
-  background-repeat:no-repeat;
-  background-position:center bottom;
-  background-color:#19171c
-}
-
-.hanging .lanyard:before,.hanging .lanyard:after{background-size:contain}
-
-/* Larger profile card with proportionate lace. */
-.hanging{width:min(340px,95%)}
-.hanging .card-info b{font-size:23px}
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{width:72px}
-.hanging .lanyard:before,.hanging .lanyard:after{width:29px}
-.lace-clip{width:68px}
-@media(max-width:760px){
-  .hanging{width:min(245px,95%)}
-  .hanging .card-info b{font-size:19px}
-  .hanging .lanyard,.card-stage.controlled .hanging .lanyard{width:54px}
-  .hanging .lanyard:before,.hanging .lanyard:after{width:21px}
-  .lace-clip{width:50px}
-}
-
-.site-header{justify-content:flex-end}
-
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{width:92px}
-.hanging .lanyard:before,.hanging .lanyard:after{width:38px}
-@media(max-width:760px){
-  .hanging .lanyard,.card-stage.controlled .hanging .lanyard{width:70px}
-  .hanging .lanyard:before,.hanging .lanyard:after{width:27px}
-}
-
-/* Show the enlarged prints without the dark backing. */
-.hanging .lanyard,.card-stage.controlled .hanging .lanyard{filter:none}
-.hanging .lanyard:before,.hanging .lanyard:after{
-  background-color:transparent;
-  background-size:26px auto;
-  background-repeat:no-repeat;
-  background-position:center bottom;
-  box-shadow:none
-}
-@media(max-width:760px){
-  .hanging .lanyard:before,.hanging .lanyard:after{background-size:19px auto}
-}
-
 /* Compact hero inspired by the reference layout. */
 .hero{
   min-height:100svh;
@@ -436,7 +163,6 @@ dd{margin:0 0 10px;color:var(--muted)}
 .hero .line{width:20px}
 .hero .roles{font-size:clamp(17px,1.65vw,23px);margin:18px 0 12px}
 .hero .intro p{font-size:clamp(12px,1vw,15px);line-height:1.65;max-width:365px}
-.hero .cta{font-size:12px;padding:9px 16px;margin-top:8px;border-radius:8px}
 .hero .hanging{width:min(220px,90%)}
 .hero .id-card{padding:10px;border-radius:13px}
 .hero .card-top{font-size:7px;min-height:14px;margin:0 1px 8px}
@@ -445,11 +171,6 @@ dd{margin:0 0 10px;color:var(--muted)}
 .hero .card-info b{font-size:15px}
 .hero .card-info span{font-size:8px}
 .hero .card-bars{height:10px;width:48px;margin-top:5px}
-.hero .hanging .lanyard{width:50px}
-.hero .hanging .lanyard:before,.hero .hanging .lanyard:after{
-  width:16px;background-size:16px auto
-}
-.hero .lace-clip{width:38px;height:8px;bottom:-4px}
 .site-header{height:64px;border-block:1px solid #35272d;justify-content:center}
 @media(max-width:760px){
   .hero{min-height:auto;padding:44px 7% 40px;grid-template-columns:1fr;gap:12px}
@@ -457,7 +178,6 @@ dd{margin:0 0 10px;color:var(--muted)}
   .hero .intro p{font-size:15px}
   .hero .card-stage{padding-top:180px}
   .hero .hanging{width:min(205px,85%)}
-  .hero .hanging .lanyard:before,.hero .hanging .lanyard:after{width:13px;background-size:13px auto}
   .site-header{justify-content:flex-end;height:56px}
   .site-header nav{top:50px}
 }
@@ -481,12 +201,10 @@ dd{margin:0 0 10px;color:var(--muted)}
   .hero{min-height:auto}
 }
 
-
 /* Black, burgundy and white palette */
 body{background:#101010;color:#fff;--muted:#c6bfc2}
 .hero:before{background:radial-gradient(ellipse at 83% 62%,#421323 0%,#29151d 35%,transparent 74%),linear-gradient(115deg,#101010,#191417)}
 h1 span,.roles strong{background:linear-gradient(105deg,#f6b8c8,#e46b89 65%,#c74d6b);background-clip:text;-webkit-text-fill-color:transparent}
-.cta{background:linear-gradient(110deg,#8d1232,#6d001a);color:#fff}
 .line,.cursor{background:#c74d6b}
 .site-header{background:#101010;border-color:#35272d}
 .id-card{background:linear-gradient(145deg,#38202a,#1b1719 70%);border-color:#68404e}
@@ -507,11 +225,11 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::marker{content:""}
 
-body{text-align:justify}
+.intro p,.certificate-description p,.event-details p{text-align:justify}
 
 @font-face{
   font-family:Inter;
-  src:url("ImportantFile/fonts/Inter.ttf") format("truetype");
+  src:url("../ImportantFile/fonts/Inter.ttf") format("truetype");
   font-style:normal;
   font-weight:100 900;
   font-display:swap
@@ -542,7 +260,7 @@ body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 .personal-month button:hover{border-color:#e990a7;background:#482331}
 .personal-month button:focus-visible{outline:2px solid #e990a7;outline-offset:2px}
 .personal-today{margin-top:14px;padding:8px 14px}
-.personal-availability h3{font-size:clamp(20px,2vw,26px);margin:0 0 16px}
+.personal-availability h3{font-size:clamp(20px,2vw,26px);margin:0 0 16px;text-align:left}
 .personal-now{display:inline-block;margin:0 0 12px;padding:5px 10px;border:1px solid #795362;border-radius:20px;color:#e3bac9;font-weight:600}
 .personal-now.is-available{color:#7bdd9f;border-color:#56bf86}
 .availability-row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #49323b}
@@ -551,11 +269,34 @@ body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 .availability-dot.busy{background:#9b7381}
 .availability-dot.free{background:#56bf86}
 .availability-row.available strong{color:#7bdd9f}
-@media(max-width:800px){.personal-calendar-layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.personal-days,.personal-week{gap:3px}.personal-month{padding:9px}}
-
-.id-card,.card-stage.dragging .id-card{
-  cursor:default;touch-action:auto;user-select:auto
+/* Keep the selected date and daily hours together below the month on phones. */
+@media(max-width:800px){
+  #personal-calendar{padding:clamp(14px,3vh,30px) 5vw}
+  #personal-calendar > h2{margin:0;font-size:clamp(1.8rem,8vw,2.25rem)}
+  .personal-calendar-layout{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+  .personal-month-heading{margin-bottom:8px}
+  .personal-week{margin-bottom:4px}
+  .personal-today{margin-top:8px;padding:5px 14px}
+  .personal-availability h3{font-size:1.125rem;line-height:1.35;margin-bottom:8px}
+  .personal-availability .personal-now{margin-bottom:8px;padding:3px 10px}
+  .availability-row{gap:8px;padding:8px 0;line-height:1.4;align-items:baseline}
+  .availability-row:last-child{padding-bottom:0}
+  .availability-dot{width:10px;height:10px;margin:0}
+  .availability-row > div{
+    display:flex;flex:1;flex-wrap:wrap;align-items:baseline;
+    justify-content:space-between;gap:0 6px;text-align:left
+  }
+  .availability-row p{margin:0;white-space:nowrap}
+}
+@media(max-width:420px){
+  .personal-days,.personal-week{gap:3px}
+  .personal-month,.personal-availability{padding:9px}
+  .personal-days button{padding:2px}
+}
+@media(max-width:365px){
+  #personal-calendar .availability-row,#personal-calendar .availability-row p{font-size:.875rem}
+  .personal-availability h3,.personal-month-heading strong{font-size:1rem}
+  .availability-row{gap:5px;padding:6px 0}
 }
 
 .site-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px var(--pad)}
@@ -569,8 +310,6 @@ body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 .social-icon{width:19px;height:19px;flex:none}
 
 .footer-socials h2{font-size:16px;letter-spacing:0;line-height:1.3;margin:0 0 10px}
-
-
 
 .portfolio-gallery{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
@@ -892,8 +631,6 @@ body,button,input,select,textarea{
 
 }
 
-
-
 /* Compact controls beside the artwork */
 .design-carousel.is-ready{position:relative;margin-bottom:0}
 .design-carousel.is-ready .carousel-controls{
@@ -1147,7 +884,11 @@ main > section{scroll-margin-top:var(--header-height,64px)}
   .site-header #links.open{display:flex;flex-wrap:nowrap}
   .site-header #links a{padding:6px 12px;text-align:center}
 }
-/* Give moving artwork room and keep controls clear of the images. */
+/* Keep the active caption readable when neighboring designs extend off screen. */
+@media(max-width:760px){
+  .design-carousel.is-looping .gallery-caption{transition:opacity .2s ease}
+  .design-carousel.is-looping .gallery-card:not(.loop-current) .gallery-caption{opacity:0}
+}
 .design-carousel.is-looping .design-carousel-track{
   margin:0;height:clamp(300px,38vw,530px)
 }

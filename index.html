@@ -1,320 +1,279 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jake O. Merilla | Portfolio</title>
-<meta name="description" content="Personal portfolio of Jake O. Merilla, BSIT-1A student.">
-<link rel="stylesheet" href="style.css?v=certificate-spacing">
-<script defer src="main.js?v=side-emblem-nav-slide"></script>
-<script defer src="personal-calendar.js?v=1"></script>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jake O. Merilla | Portfolio</title>
+    <meta name="description" content="Personal portfolio of Jake O. Merilla, BSIT-1A student.">
+    <link rel="stylesheet" href="styles/portfolio.css">
+    <script defer src="scripts/portfolio.js"></script>
+    <script defer src="scripts/personal-calendar.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <button type="button" id="menu" aria-label="Open navigation" aria-controls="links" aria-expanded="false">☰</button>
+      <div class="nav-backdrop" aria-hidden="true"></div>
+      <nav id="links" aria-label="Portfolio navigation">
+        <p class="nav-panel-title">Navigation</p>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#graphic-design">Graphic Design</a>
+        <a href="#academics">Academics</a>
+        <a href="#web-technologies">Learned skills</a>
+        <a href="#personal-calendar">My calendar</a>
+      </nav>
+    </header>
 
-<header class="site-header">
+    <main>
 
-<button type="button" id="menu" aria-label="Open navigation" aria-controls="links" aria-expanded="false">☰</button>
-<div class="nav-backdrop" aria-hidden="true"></div>
-<nav id="links" aria-label="Portfolio navigation"><p class="nav-panel-title">Navigation</p><a href="#home">Home</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#graphic-design">Graphic Design</a><a href="#academics">Academics</a><a href="#web-technologies">Learned skills</a><a href="#personal-calendar">My calendar</a></nav>
-</header>
-<main>
-<section id="home" class="hero">
-<div class="intro">
-<div class="intro-heading">
-<div class="eyebrow"><span class="line"></span> Welcome to my portfolio</div>
-<h1>Hi, I’m Jake<br><span>O. Merilla</span></h1>
-<div class="roles"><span>Exploring</span> <strong id="role">UI/UX</strong><i class="cursor" aria-hidden="true"></i></div>
-</div>
-<p>I’m a first-year Bachelor of Science in Information Technology student at the University of Camarines Norte, enrolled in BSIT-1A. I’m interested in UI/UX, front-end development, back-end development, and databases.</p>
+      <section id="home" class="hero">
+        <div class="intro">
+          <div class="intro-heading">
+            <div class="eyebrow"><span class="line"></span> Welcome to my portfolio</div>
+            <h1>Hi, I’m Jake<br><span>O. Merilla</span></h1>
+            <div class="roles"><span>Exploring</span> <strong id="role">UI/UX</strong><i class="cursor" aria-hidden="true"></i></div>
+          </div>
+          <p>I’m a first-year Bachelor of Science in Information Technology student at the University of Camarines Norte, enrolled in BSIT-1A. I’m interested in UI/UX, front-end development, back-end development, and databases.</p>
+        </div>
+        <div class="card-stage">
+          <div class="id-display">
+            <img class="profile-side-logo" src="ImportantFile/profile/ucn-emblem.png" alt="" aria-hidden="true" draggable="false">
+            <div class="hanging intro-drop">
+              <div class="lanyard" aria-hidden="true">
+                <span class="lace-clip"></span>
+              </div>
+              <div class="id-card">
+                <div class="card-top"><span>University of Camarines Norte</span><span class="chip"></span></div>
+                <div class="portrait">
+                  <img class="profile-photo" src="ImportantFile/profile/jake-merilla.png" alt="Portrait of Jake O. Merilla" draggable="false">
+                </div>
+                <div class="card-info"><b>Jake O. Merilla</b><span>CCMS | BSIT-1A</span><div class="card-bars" aria-hidden="true"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-</div>
-<div class="card-stage">
-<div class="id-display">
-<img class="profile-side-logo" src="profile-emblem.png" alt="" aria-hidden="true" draggable="false">
-<div class="hanging intro-drop">
-<div class="lanyard" aria-hidden="true">
-<img src="lace-blue.png" alt="">
-<img src="lace-red.png" alt="">
-<span class="lace-clip"></span>
-</div>
-<div class="id-card">
-<div class="card-top"><span>University of Camarines Norte</span><span class="chip"></span></div>
-<div class="portrait">
-<img class="profile-photo" src="profile-photo.png" alt="Portrait of Jake O. Merilla" draggable="false">
+      <section id="projects" class="content-section">
+        <h2>Projects</h2>
+        <div class="project-links">
+          <article class="project-item" data-project-theme="gold">
+            <a class="project-link" href="https://jakemerilla.github.io/Final_Project_RPH/" target="_blank" rel="noopener noreferrer">
+              <img src="ImportantFile/projects/readings-in-philippine-history.png" alt="Readings in the Philippine History website homepage" loading="lazy">
+              <div class="project-copy"><strong>Final Project RPH</strong><time class="project-date" datetime="2026-12-16">December 16, 2026</time></div>
+            </a>
+          </article>
+          <article class="project-item" data-project-theme="orange">
+            <a class="project-link" href="https://mateogaffingempire.great-site.net/?i=1" target="_blank" rel="noopener noreferrer">
+              <img src="ImportantFile/projects/mateo-gaffing-empire.png" alt="Mateo Gaffing Empire website homepage" loading="lazy">
+              <div class="project-copy"><strong>Mateo Gaffing Empire</strong><time class="project-date" datetime="2026-11-19">November 19, 2026</time></div>
+            </a>
+          </article>
+          <article class="project-item" data-project-theme="green">
+            <a class="project-link" href="https://jakemerilla.github.io/Demo/" target="_blank" rel="noopener noreferrer">
+              <img src="ImportantFile/projects/printing-services.png" alt="Printing Services Website homepage" loading="lazy">
+              <div class="project-copy"><strong>Printing Services Website</strong><time class="project-date" datetime="2026-08-31">August 31, 2026</time></div>
+            </a>
+          </article>
+          <article class="project-item" data-project-theme="violet">
+            <a class="project-link" href="https://jakemerilla.github.io/official-website/" target="_blank" rel="noopener noreferrer">
+              <img src="ImportantFile/projects/css-student-website.png" alt="CSS Student Website homepage" loading="lazy">
+              <div class="project-copy"><strong>CSS Student Website</strong><time class="project-date" datetime="2024-02-20">February 20, 2024</time></div>
+            </a>
+          </article>
+        </div>
+      </section>
 
-</div>
-<div class="card-info"><b>Jake O. Merilla</b><span>CCMS | BSIT-1A</span><div class="card-bars" aria-hidden="true"></div></div>
-</div>
-</div>
-</div>
-</div>
-</section>
+      <section id="certificates" class="content-section certificate-showcase">
+        <h2>Certificates</h2>
+        <div class="certificate-explorer">
+          <div class="certificate-feature">
+            <div class="certificate-description">
+              <h3 id="certificate-title">Computer Systems Servicing NC II</h3>
+              <p id="certificate-definition">TESDA’s Computer Systems Servicing NC II recognizes skills in installing and configuring computer systems, setting up computer networks and servers, and maintaining and repairing computer systems and networks.</p>
+              <div class="certificate-source"><strong>Date obtained</strong><span id="certificate-date">January 9, 2026</span></div>
+              <div class="certificate-source" id="certificate-validity"><strong>Valid until</strong><span id="certificate-valid-until">January 8, 2031</span></div>
+              <span id="certificate-announcement" class="typewriter-accessible" aria-live="polite"></span>
+            </div>
+            <div class="certificate-media">
+              <div class="certificate-preview" aria-label="Certificate preview">
+                <img id="certificate-photo" loading="lazy" decoding="async" src="ImportantFile/certificates/tesda-computer-systems-servicing-ncii.svg" alt="Computer Systems Servicing NC II certificate">
+              </div>
+              <div class="certificate-carousel">
+                <button type="button" class="certificate-nav" id="certificate-previous" aria-label="Previous certificate"><span aria-hidden="true">&lt;</span></button>
+                <div class="certificate-thumbnails" aria-label="Select a certificate">
+                  <button type="button" class="certificate-thumb" data-certificate="cssnc2" aria-pressed="true">
+                    <span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/tesda-computer-systems-servicing-ncii.svg" alt=""></span>
+                    <span>Computer Systems Servicing NC II</span>
+                  </button>
+                  <button type="button" class="certificate-thumb" data-certificate="completion" aria-pressed="false">
+                    <span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/computer-literacy-completion.svg" alt="" loading="lazy" decoding="async"></span>
+                    <span>Computer Literacy Program</span>
+                  </button>
+                  <button type="button" class="certificate-thumb" data-certificate="excellence" aria-pressed="false">
+                    <span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/basic-computer-literacy-excellence.svg" alt="" loading="lazy" decoding="async"></span>
+                    <span>Basic Computer Literacy Excellence</span>
+                  </button>
+                  <button type="button" class="certificate-thumb" data-certificate="bestpresenter" aria-pressed="false">
+                    <span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/hubog-2026-best-presenter-transparent.png" alt="" loading="lazy" decoding="async"></span>
+                    <span>HUBOG 2026 Best Presenter</span>
+                  </button>
+                </div>
+                <button type="button" class="certificate-nav" id="certificate-next" aria-label="Next certificate"><span aria-hidden="true">&gt;</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section id="projects" class="content-section"><h2>Projects</h2>
-<div class="project-links">
-<article class="project-item" data-project-theme="gold"><a class="project-link" href="https://jakemerilla.github.io/Final_Project_RPH/" target="_blank" rel="noopener noreferrer">
-<img src="project-preview-2.png" alt="Readings in the Philippine History website homepage" loading="lazy"><div class="project-copy"><strong>Final Project RPH</strong><time class="project-date" datetime="2026-12-16">December 16, 2026</time></div>
-</a></article>
-<article class="project-item" data-project-theme="orange"><a class="project-link" href="https://mateogaffingempire.great-site.net/?i=1" target="_blank" rel="noopener noreferrer">
-<img src="project-preview-1.png" alt="Mateo Gaffing Empire website homepage" loading="lazy"><div class="project-copy"><strong>Mateo Gaffing Empire</strong><time class="project-date" datetime="2026-11-19">November 19, 2026</time></div>
-</a></article>
-<article class="project-item" data-project-theme="green"><a class="project-link" href="https://jakemerilla.github.io/Demo/" target="_blank" rel="noopener noreferrer">
-<img src="project-preview-4.png" alt="Printing Services Website homepage" loading="lazy"><div class="project-copy"><strong>Printing Services Website</strong><time class="project-date" datetime="2026-08-31">August 31, 2026</time></div>
-</a></article>
-<article class="project-item" data-project-theme="violet"><a class="project-link" href="https://jakemerilla.github.io/official-website/" target="_blank" rel="noopener noreferrer">
-<img src="project-preview-3.png" alt="CSS Student Website homepage" loading="lazy"><div class="project-copy"><strong>CSS Student Website</strong><time class="project-date" datetime="2024-02-20">February 20, 2024</time></div>
-</a></article>
+      <section id="graphic-design" class="content-section portfolio-gallery-section">
+        <h2>Graphic Design</h2>
+        <div class="design-carousel" role="region" aria-label="Graphic design carousel">
+          <div class="portfolio-gallery design-gallery design-carousel-track">
+            <article class="gallery-card poster-card">
+              <a href="ImportantFile/graphic-design/fire-safety-poster.png" target="_blank" rel="noopener noreferrer">
+                <div class="gallery-image"><img src="ImportantFile/graphic-design/fire-safety-poster.png" alt="Advanced learning and awareness for fire safety poster" loading="lazy"></div>
+                <div class="gallery-caption"><h3>Fire Safety Awareness</h3></div>
+              </a>
+            </article>
+            <article class="gallery-card website-card">
+              <a href="ImportantFile/graphic-design/rph-website.png" target="_blank" rel="noopener noreferrer">
+                <div class="gallery-image"><img src="ImportantFile/graphic-design/rph-website.png" alt="RPH website design board with layouts, typography and color palette" loading="lazy"></div>
+                <div class="gallery-caption"><h3>RPH Website Design</h3></div>
+              </a>
+            </article>
+            <article class="gallery-card comic-card">
+              <a class="comic-open" href="ImportantFile/graphic-design/uts-comic/page-1.png">
+                <div class="gallery-image"><img src="ImportantFile/graphic-design/uts-comic/page-1.png" alt="UTS comic, first page" loading="lazy"></div>
+                <div class="gallery-caption"><h3>UTS Comic</h3></div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
 
+      <dialog id="comic-reader" aria-labelledby="comic-title">
+        <div class="comic-reader-content">
+          <div class="comic-reader-header">
+            <h2 id="comic-title">UTS Comic</h2>
+            <button type="button" id="comic-close" aria-label="Close comic viewer">×</button>
+          </div>
+          <img id="comic-page" alt="UTS comic, page 1">
+          <div class="comic-reader-controls">
+            <button type="button" id="comic-prev" aria-label="Previous page">‹</button>
+            <span id="comic-count" aria-live="polite">Page 1 of 4</span>
+            <button type="button" id="comic-next" aria-label="Next page">›</button>
+          </div>
+        </div>
+      </dialog>
 
+      <section id="academics" class="content-section">
+        <h2>Academics</h2>
+        <div class="academics-grid">
+          <article class="template-card academic-event">
+            <div class="event-gallery">
+              <button type="button" class="event-highlight" data-event-image="0" aria-label="View HUBOG 2026 group photo">
+                <img src="ImportantFile/events/hubog-2026/group-photo.jpg" width="2048" height="1365" alt="HUBOG 2026 group photo at the University of Camarines Norte" loading="lazy">
+              </button>
+              <div class="event-thumbnails" aria-label="Supporting event images">
+                <button type="button" data-event-image="1" aria-label="View HUBOG presentation photo"><img src="ImportantFile/events/hubog-2026/presentation.jpg" alt="HUBOG presentation" loading="lazy"></button>
+                <button type="button" data-event-image="2" aria-label="View HUBOG event photo"><img src="ImportantFile/events/hubog-2026/event-display.jpg" alt="HUBOG event display" loading="lazy"></button>
+                <button type="button" data-event-image="3" aria-label="View HUBOG activity photo"><img src="ImportantFile/events/hubog-2026/workshop.jpg" alt="HUBOG 2026 activity" loading="lazy"></button>
+              </div>
+            </div>
+            <div class="event-details">
+              <span class="template-meta">Event</span>
+              <h3>HUBOG 2026</h3>
+              <p>The Art of Shaping Digital Worlds</p>
+              <p>Organized by the Information Technology Society of UCN-CCMS, HUBOG 2026 introduced IT students to game development and animation. Alumni speakers demonstrated Unreal Engine, followed by a group workshop where participants created and presented their own games.</p>
+              <p><time datetime="2026-11-13">November 13, 2026</time><br>University of Camarines Norte Main Campus, Daet, Camarines Norte</p>
+              <p>Team Monoblock received the Best Presenter award.</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
+      <dialog id="event-viewer" aria-labelledby="event-viewer-title">
+        <div class="comic-reader-content event-viewer-content">
+          <div class="comic-reader-header">
+            <h2 id="event-viewer-title">HUBOG 2026</h2>
+            <button type="button" id="event-close" aria-label="Close event viewer">×</button>
+          </div>
+          <img id="event-viewer-image" alt="HUBOG 2026 group photo">
+          <div class="comic-reader-controls">
+            <button type="button" id="event-prev" aria-label="Previous event image">‹</button>
+            <span id="event-count" aria-live="polite">Image 1 of 4</span>
+            <button type="button" id="event-next" aria-label="Next event image">›</button>
+          </div>
+        </div>
+      </dialog>
 
-</div>
+      <section id="web-technologies" class="content-section">
+        <h2>What I have learned so far</h2>
+        <div class="technology-timeline">
+          <article class="template-card"><span class="template-meta">Page structure</span><h3>HTML</h3></article>
+          <article class="template-card"><span class="template-meta">Styling</span><h3>CSS</h3></article>
+          <article class="template-card"><span class="template-meta">Interactivity</span><h3>JavaScript</h3></article>
+          <article class="template-card"><span class="template-meta">Back-end development</span><h3>PHP</h3></article>
+          <article class="template-card"><span class="template-meta">Database</span><h3>MySQL</h3></article>
+          <article class="template-card"><span class="template-meta">Niche skill</span><h3>Responsive Web Design</h3></article>
+        </div>
+      </section>
 
-</section>
+      <section id="personal-calendar" class="content-section">
+        <h2>My calendar</h2>
+        <div class="personal-calendar-layout">
+          <div class="personal-month">
+            <div class="personal-month-heading">
+              <button id="personal-prev" type="button" aria-label="Previous month">‹</button>
+              <strong id="personal-month-label" aria-live="polite"></strong>
+              <button id="personal-next" type="button" aria-label="Next month">›</button>
+            </div>
+            <div class="personal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div id="personal-days" class="personal-days"></div>
+            <button id="personal-today" type="button" class="personal-today">Today</button>
+          </div>
+          <aside class="personal-availability" aria-label="Daily availability">
+            <p id="personal-now" class="personal-now" role="status"></p>
+            <h3 id="personal-date-label" aria-live="polite"></h3>
+            <div class="availability-row"><span class="availability-dot busy"></span><div><strong>Busy</strong><p>12:00 AM – 2:00 PM</p></div></div>
+            <div class="availability-row available"><span class="availability-dot free"></span><div><strong>Available</strong><p>2:00 PM – 5:00 PM</p></div></div>
+            <div class="availability-row"><span class="availability-dot busy"></span><div><strong>Busy</strong><p>5:00 PM – 12:00 AM</p></div></div>
+          </aside>
+        </div>
+      </section>
+    </main>
 
-<section id="certificates" class="content-section certificate-showcase">
-<h2>Certificates</h2>
-<div class="certificate-explorer">
-<div class="certificate-feature">
-<div class="certificate-description">
-<h3 id="certificate-title">Computer Systems Servicing NC II</h3>
-<p id="certificate-definition">TESDA’s Computer Systems Servicing NC II recognizes skills in installing and configuring computer systems, setting up computer networks and servers, and maintaining and repairing computer systems and networks.</p>
-<div class="certificate-source"><strong>Date obtained</strong><span id="certificate-date">January 9, 2026</span></div>
-<div class="certificate-source" id="certificate-validity"><strong>Valid until</strong><span id="certificate-valid-until">January 8, 2031</span></div>
-<span id="certificate-announcement" class="typewriter-accessible" aria-live="polite"></span>
-</div>
-<div class="certificate-media">
-<div class="certificate-preview" aria-label="Certificate preview">
-<img id="certificate-photo" src="ImportantFile/certificates/tesda-computer-systems-servicing-ncii.svg" alt="Computer Systems Servicing NC II certificate">
-</div>
-<div class="certificate-carousel">
-<button type="button" class="certificate-nav" id="certificate-previous" aria-label="Previous certificate"><span aria-hidden="true">&lt;</span></button>
-<div class="certificate-thumbnails" aria-label="Select a certificate">
-<button type="button" class="certificate-thumb" data-certificate="cssnc2" aria-pressed="true">
-<span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/tesda-computer-systems-servicing-ncii.svg" alt=""></span>
-<span>Computer Systems Servicing NC II</span>
-</button>
-<button type="button" class="certificate-thumb" data-certificate="completion" aria-pressed="false">
-<span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/computer-literacy-completion.svg" alt="" loading="lazy"></span>
-<span>Computer Literacy Program</span>
-</button>
-<button type="button" class="certificate-thumb" data-certificate="excellence" aria-pressed="false">
-<span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/basic-computer-literacy-excellence.svg" alt="" loading="lazy"></span>
-<span>Basic Computer Literacy Excellence</span>
-</button>
-<button type="button" class="certificate-thumb" data-certificate="bestpresenter" aria-pressed="false">
-<span class="thumb-paper" aria-hidden="true"><img src="ImportantFile/certificates/hubog-2026-best-presenter-transparent.png" alt="" loading="lazy"></span>
-<span>HUBOG 2026 Best Presenter</span>
-</button>
-</div>
-<button type="button" class="certificate-nav" id="certificate-next" aria-label="Next certificate"><span aria-hidden="true">&gt;</span></button></div>
-</div>
-</div>
-</div>
-</section>
-<section id="graphic-design" class="content-section portfolio-gallery-section">
-<h2>Graphic Design</h2>
-<div class="design-carousel" aria-label="Graphic design carousel"><div class="portfolio-gallery design-gallery design-carousel-track">
-<article class="gallery-card poster-card">
-<a href="graphic-fire-safety.png" target="_blank" rel="noopener noreferrer">
-<div class="gallery-image"><img src="graphic-fire-safety.png" alt="Advanced learning and awareness for fire safety poster" loading="lazy"></div>
-<div class="gallery-caption"><h3>Fire Safety Awareness</h3></div>
-</a>
-</article>
-<article class="gallery-card website-card">
-<a href="ImportantFile/graphic-design/rph-website.png" target="_blank" rel="noopener noreferrer">
-<div class="gallery-image"><img src="ImportantFile/graphic-design/rph-website.png" alt="RPH website design board with layouts, typography and color palette" loading="lazy"></div>
-<div class="gallery-caption"><h3>RPH Website Design</h3></div>
-</a>
-</article>
-<article class="gallery-card comic-card">
-<a class="comic-open" href="ImportantFile/graphic-design/uts-comic-1.png">
-<div class="gallery-image"><img src="ImportantFile/graphic-design/uts-comic-1.png" alt="UTS comic, first page" loading="lazy"></div>
-<div class="gallery-caption"><h3>UTS Comic</h3></div>
-</a>
-</article>
-<!-- Replace the empty message with a card for each design.
-<article class="gallery-card">
-  <a href="ImportantFile/graphic-design/design.png" target="_blank" rel="noopener noreferrer">
-    <div class="gallery-image"><img src="ImportantFile/graphic-design/design.png" alt="Design title" loading="lazy"></div>
-    <div class="gallery-caption"><h3>Design title</h3></div>
-  </a>
-</article>
--->
-</div>
-</div>
-</section>
-<dialog id="comic-reader" aria-labelledby="comic-title">
-  <div class="comic-reader-content">
-    <div class="comic-reader-header">
-      <h2 id="comic-title">UTS Comic</h2>
-      <button type="button" id="comic-close" aria-label="Close comic viewer">×</button>
-    </div>
-    <img id="comic-page" src="ImportantFile/graphic-design/uts-comic-1.png" alt="UTS comic, page 1">
-    <div class="comic-reader-controls">
-      <button type="button" id="comic-prev" aria-label="Previous page">‹</button>
-      <span id="comic-count" aria-live="polite">Page 1 of 4</span>
-      <button type="button" id="comic-next" aria-label="Next page">›</button>
-    </div>
-  </div>
-</dialog>
-<section id="academics" class="content-section">
-<h2>Academics</h2>
-<div class="academics-grid">
-<article class="template-card academic-event">
-  <div class="event-gallery">
-    <button type="button" class="event-highlight" data-event-image="0" aria-label="View HUBOG 2026 group photo">
-      <img src="ImportantFile/events/hubog-2026-highlight.jpg" alt="HUBOG 2026 group photo at the University of Camarines Norte" loading="lazy">
-    </button>
-    <div class="event-thumbnails" aria-label="Supporting event images">
-      <button type="button" data-event-image="1" aria-label="View HUBOG presentation photo"><img src="ImportantFile/events/hubog-2026-presentation.jpg" alt="HUBOG presentation" loading="lazy"></button>
-      <button type="button" data-event-image="2" aria-label="View HUBOG event photo"><img src="ImportantFile/events/hubog-2026-photo.jpg" alt="HUBOG event display" loading="lazy"></button>
-      <button type="button" data-event-image="3" aria-label="View HUBOG activity photo"><img src="ImportantFile/events/hubog-2026-event-photo-2.jpg" alt="HUBOG 2026 activity" loading="lazy"></button>
-    </div>
-  </div>
-  <div class="event-details">
-    <span class="template-meta">Event</span>
-    <h3>HUBOG 2026</h3>
-    <p>The Art of Shaping Digital Worlds</p>
-    <p>Organized by the Information Technology Society of UCN-CCMS, HUBOG 2026 introduced IT students to game development and animation. Alumni speakers demonstrated Unreal Engine, followed by a group workshop where participants created and presented their own games.</p>
-    <p><time datetime="2026-11-13">November 13, 2026</time><br>University of Camarines Norte Main Campus, Daet, Camarines Norte</p>
-    <p>Team Monoblock received the Best Presenter award.</p>
-  </div>
-</article>
-</div>
-</section>
-<dialog id="event-viewer" aria-labelledby="event-viewer-title">
-  <div class="comic-reader-content event-viewer-content">
-    <div class="comic-reader-header">
-      <h2 id="event-viewer-title">HUBOG 2026</h2>
-      <button type="button" id="event-close" aria-label="Close event viewer">×</button>
-    </div>
-    <img id="event-viewer-image" src="ImportantFile/events/hubog-2026-highlight.jpg" alt="HUBOG 2026 group photo">
-    <div class="comic-reader-controls">
-      <button type="button" id="event-prev" aria-label="Previous event image">‹</button>
-      <span id="event-count" aria-live="polite">Image 1 of 4</span>
-      <button type="button" id="event-next" aria-label="Next event image">›</button>
-    </div>
-  </div>
-</dialog>
-<section id="web-technologies" class="content-section">
-<h2>What I have learned so far</h2>
-<div class="technology-timeline">
-<article class="template-card"><span class="template-meta">Page structure</span><h3>HTML</h3></article>
-<article class="template-card"><span class="template-meta">Styling</span><h3>CSS</h3></article>
-<article class="template-card"><span class="template-meta">Interactivity</span><h3>JavaScript</h3></article>
-<article class="template-card"><span class="template-meta">Back-end development</span><h3>PHP</h3></article>
-<article class="template-card"><span class="template-meta">Database</span><h3>MySQL</h3></article>
-<article class="template-card"><span class="template-meta">Niche skill</span><h3>Responsive Web Design</h3></article>
-</div>
-</section>
-<section id="personal-calendar" class="content-section">
-<h2>My calendar</h2>
-<div class="personal-calendar-layout">
-  <div class="personal-month">
-    <div class="personal-month-heading">
-      <button id="personal-prev" type="button" aria-label="Previous month">‹</button>
-      <strong id="personal-month-label" aria-live="polite"></strong>
-      <button id="personal-next" type="button" aria-label="Next month">›</button>
-    </div>
-    <div class="personal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-    <div id="personal-days" class="personal-days"></div>
-    <button id="personal-today" type="button" class="personal-today">Today</button>
-  </div>
-  <aside class="personal-availability" aria-label="Daily availability">
-    <p id="personal-now" class="personal-now" role="status"></p>
-    <h3 id="personal-date-label" aria-live="polite"></h3>
-    <div class="availability-row"><span class="availability-dot busy"></span><div><strong>Busy</strong><p>12:00 AM – 2:00 PM</p></div></div>
-    <div class="availability-row available"><span class="availability-dot free"></span><div><strong>Available</strong><p>2:00 PM – 5:00 PM</p></div></div>
-    <div class="availability-row"><span class="availability-dot busy"></span><div><strong>Busy</strong><p>5:00 PM – 12:00 AM</p></div></div>
-  </aside>
-</div>
-</section>
-</main>
-<footer class="site-footer">
-<div class="night-sky" aria-hidden="true">
-  <div class="sky-clouds">
-    <svg class="cloud-layer cloud-back" viewBox="0 0 1600 110" preserveAspectRatio="none" focusable="false">
-      <defs>
-        <linearGradient id="cloud-back-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#292b3b"/><stop offset="1" stop-color="#10111b"/>
-        </linearGradient>
-      </defs>
-      <path fill="url(#cloud-back-fill)" d="M0 48 Q28 24 64 40 Q82 12 122 23 Q146 0 184 20 Q205 15 224 33 Q259 20 280 44 Q310 35 340 46 Q368 20 399 34 Q423 5 458 20 Q487 4 512 27 Q548 14 574 41 Q608 31 633 46 Q670 26 699 39 Q724 12 756 24 Q784 3 818 25 Q849 13 872 39 Q902 28 934 43 Q956 16 995 30 Q1020 8 1052 26 Q1083 14 1108 39 Q1145 26 1171 46 Q1204 29 1231 40 Q1256 13 1290 27 Q1321 7 1350 26 Q1383 16 1411 41 Q1440 30 1474 44 Q1501 23 1538 35 Q1571 21 1600 43 L1600 110 L0 110 Z"/>
-    </svg>
-    <svg class="cloud-layer cloud-front" viewBox="0 0 1600 110" preserveAspectRatio="none" focusable="false">
-      <defs>
-        <linearGradient id="cloud-front-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#242333"/><stop offset="1" stop-color="#0b0b13"/>
-        </linearGradient>
-      </defs>
-      <path fill="url(#cloud-front-fill)" d="M0 78 Q34 58 65 70 Q92 44 125 60 Q152 42 185 64 Q220 50 250 72 Q285 56 316 72 Q345 52 381 67 Q412 40 444 58 Q470 44 501 66 Q529 54 566 75 Q596 59 630 70 Q660 50 692 66 Q720 43 753 62 Q783 48 814 68 Q845 54 874 72 Q906 54 940 70 Q966 43 1001 62 Q1034 45 1062 65 Q1096 51 1124 73 Q1157 56 1190 71 Q1218 47 1252 64 Q1282 45 1315 65 Q1349 54 1381 73 Q1413 57 1445 71 Q1474 50 1508 66 Q1550 48 1600 75 L1600 110 L0 110 Z"/>
-    </svg>
-  </div>
-</div>
-
-<div class="footer-socials"><h2>My socials</h2><nav class="social-links" aria-label="My socials">
-<a href="https://www.facebook.com/profile.php?id=61590637020686" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8H17V2.3c-.3 0-1.5-.3-2.9-.3-3 0-5.1 1.9-5.1 5.3v2.2H6V13h3v9z"/></svg>Facebook</a>
-<a href="https://github.com/jakemerilla" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jakemerilla7%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Jake in Gmail"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a>
-</nav></div>
-
-</footer>
-</body>
+    <footer class="site-footer">
+      <div class="night-sky" aria-hidden="true">
+        <div class="sky-clouds">
+          <svg class="cloud-layer cloud-back" viewBox="0 0 1600 110" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="cloud-back-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#292b3b"/><stop offset="1" stop-color="#10111b"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#cloud-back-fill)" d="M0 48 Q28 24 64 40 Q82 12 122 23 Q146 0 184 20 Q205 15 224 33 Q259 20 280 44 Q310 35 340 46 Q368 20 399 34 Q423 5 458 20 Q487 4 512 27 Q548 14 574 41 Q608 31 633 46 Q670 26 699 39 Q724 12 756 24 Q784 3 818 25 Q849 13 872 39 Q902 28 934 43 Q956 16 995 30 Q1020 8 1052 26 Q1083 14 1108 39 Q1145 26 1171 46 Q1204 29 1231 40 Q1256 13 1290 27 Q1321 7 1350 26 Q1383 16 1411 41 Q1440 30 1474 44 Q1501 23 1538 35 Q1571 21 1600 43 L1600 110 L0 110 Z"/>
+          </svg>
+          <svg class="cloud-layer cloud-front" viewBox="0 0 1600 110" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="cloud-front-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#242333"/><stop offset="1" stop-color="#0b0b13"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#cloud-front-fill)" d="M0 78 Q34 58 65 70 Q92 44 125 60 Q152 42 185 64 Q220 50 250 72 Q285 56 316 72 Q345 52 381 67 Q412 40 444 58 Q470 44 501 66 Q529 54 566 75 Q596 59 630 70 Q660 50 692 66 Q720 43 753 62 Q783 48 814 68 Q845 54 874 72 Q906 54 940 70 Q966 43 1001 62 Q1034 45 1062 65 Q1096 51 1124 73 Q1157 56 1190 71 Q1218 47 1252 64 Q1282 45 1315 65 Q1349 54 1381 73 Q1413 57 1445 71 Q1474 50 1508 66 Q1550 48 1600 75 L1600 110 L0 110 Z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="footer-socials">
+        <h2>My socials</h2>
+        <nav class="social-links" aria-label="My socials">
+          <a href="https://www.facebook.com/profile.php?id=61590637020686" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8H17V2.3c-.3 0-1.5-.3-2.9-.3-3 0-5.1 1.9-5.1 5.3v2.2H6V13h3v9z"/></svg>Facebook</a>
+          <a href="https://github.com/jakemerilla" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jakemerilla7%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Jake in Gmail"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

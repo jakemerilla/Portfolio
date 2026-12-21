@@ -4,17 +4,30 @@
   const monthLabel = document.querySelector('#personal-month-label');
   const dateLabel = document.querySelector('#personal-date-label');
   const status = document.querySelector('#personal-now');
-  const today = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  // Philippine time is UTC+8 year-round. Use UTC getters on the shifted date.
+  const manilaNow = () => new Date(Date.now() + 8 * 3600000);
   const dateObject = value => new Date(value + 'T00:00:00Z');
   const iso = date => date.toISOString().slice(0, 10);
   const format = (date, options) => new Intl.DateTimeFormat('en', {...options, timeZone:'UTC'}).format(date);
-  let selected = today();
+  let today = iso(manilaNow());
+  let selected = today;
   let month = selected.slice(0, 7);
 
   function updateStatus() {
-    const manila = new Date(Date.now() + 8 * 3600000);
+    const manila = manilaNow();
+    const currentDate = iso(manila);
+    if (today !== currentDate) {
+      // Follow midnight only when the visitor was looking at today.
+      if (selected === today) {
+        selected = currentDate;
+        month = selected.slice(0, 7);
+      }
+      today = currentDate;
+      render();
+    }
     const free = manila.getUTCHours() >= 14 && manila.getUTCHours() < 17;
-    status.textContent = free ? 'Available now' : 'Busy now';
+    const label = free ? 'Available now' : 'Busy now';
+    if (status.textContent !== label) status.textContent = label;
     status.classList.toggle('is-available', free);
   }
   function render() {
@@ -36,7 +49,7 @@
       button.textContent = String(day);
       button.setAttribute('aria-label', format(date, {weekday:'long', month:'long', day:'numeric', year:'numeric'}) + ', available 2 to 5 PM');
       button.setAttribute('aria-pressed', String(value === selected));
-      if (value === today()) button.setAttribute('aria-current', 'date');
+      if (value === today) button.setAttribute('aria-current', 'date');
       button.addEventListener('click', () => {
         selected = value;
         render();
@@ -55,11 +68,15 @@
   document.querySelector('#personal-prev').addEventListener('click', () => move(-1));
   document.querySelector('#personal-next').addEventListener('click', () => move(1));
   document.querySelector('#personal-today').addEventListener('click', () => {
-    selected = today();
+    today = iso(manilaNow());
+    selected = today;
     month = selected.slice(0, 7);
     render();
   });
   render();
   updateStatus();
   setInterval(updateStatus, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateStatus();
+  });
 })();
