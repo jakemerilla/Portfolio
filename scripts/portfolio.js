@@ -3,6 +3,10 @@ const links = document.querySelector('#links');
 const navigationHeader = document.querySelector('.site-header');
 const navigationBackdrop = document.querySelector('.nav-backdrop');
 const compactNavigation = window.matchMedia('(max-width: 1000px)');
+const sectionLinks = [...links.querySelectorAll('a[href^="#"]')];
+const navigationSections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+let currentLink;
+
 function toggleMenu(open, restoreFocus = false) {
   links.classList.toggle('open', open);
   navigationHeader.classList.toggle('is-nav-open', open);
@@ -23,17 +27,31 @@ menu.addEventListener('click', () => {
   toggleMenu(opening, !opening);
 });
 navigationBackdrop.addEventListener('click', () => toggleMenu(false, true));
+
+// Keep real anchors for copied links and new tabs, but scroll in place on a normal click.
 links.addEventListener('click', event => {
-  if (!compactNavigation.matches) return;
-  const link = event.target.closest('a');
-  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  toggleMenu(false);
-  const section = document.getElementById(link.hash.slice(1));
-  if (section) {
-    section.tabIndex = -1;
-    requestAnimationFrame(() => section.focus({preventScroll:true}));
-  }
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  const section = navigationSections[sectionLinks.indexOf(link)];
+  if (!section) return;
+  event.preventDefault();
+  if (compactNavigation.matches) toggleMenu(false);
+  // Preserve the browser's back/forward scroll positions without adding a fragment.
+  if (link !== currentLink) history.pushState(history.state, '');
+  section.tabIndex = -1;
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
 });
+
+function openSectionFromHash() {
+  const section = navigationSections.find(item => item && '#' + item.id === location.hash);
+  if (!section) return;
+  history.replaceState(history.state, '', location.href.split('#')[0]);
+  section.scrollIntoView({block:'start', behavior:'instant'});
+}
+document.addEventListener('DOMContentLoaded', openSectionFromHash, {once:true});
+window.addEventListener('hashchange', openSectionFromHash);
+
 document.addEventListener('keydown', event => {
   if (menu.getAttribute('aria-expanded') !== 'true') return;
   if (event.key === 'Escape') {
@@ -490,10 +508,6 @@ if (designCarousel) {
 }
 
 /* Track the section currently in view for the top navigation. */
-const sectionLinks = [...document.querySelectorAll('#links a[href^="#"]')];
-const navigationSections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
-let currentLink;
-
 // Move one highlight between links, then return it to the current section.
 function positionNavIndicator() {
   if (compactNavigation.matches) {
