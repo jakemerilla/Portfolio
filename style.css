@@ -1462,7 +1462,7 @@ main > section,main > section.hero{
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, .85fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(20px, 3vw, 44px);
 }
 .event-gallery, .event-details { min-width: 0; }
