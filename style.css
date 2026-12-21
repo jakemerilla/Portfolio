@@ -1432,3 +1432,7 @@ main > section,main > section.hero{
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr) minmax(145px, .55fr);
   }
 }
+#certificates #certificate-photo[src$="tesda-computer-systems-servicing-ncii.svg"] {
+  width: 90%;
+  margin: clamp(12px, 2vw, 28px) auto;
+}
