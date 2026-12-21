@@ -542,6 +542,7 @@ if (eventViewer && typeof eventViewer.showModal === 'function' && eventImages.le
     const image = eventImages[eventIndex].querySelector('img');
     viewerImage.src = image.src;
     viewerImage.alt = image.alt;
+    viewerImage.classList.toggle('certificate-artwork', eventIndex === 3);
     viewerCount.textContent = 'Image ' + (eventIndex + 1) + ' of ' + eventImages.length;
   }
   eventImages.forEach((button, index) => button.addEventListener('click', () => {
