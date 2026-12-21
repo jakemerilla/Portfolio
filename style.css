@@ -1285,3 +1285,31 @@ main > section,main > section.hero{
 @media(max-width:760px){
   main > section{scroll-margin-top:var(--header-height,56px)}
 }
+
+/* Show the certificate as a floating sheet of paper. */
+.certificate-feature{
+  background:transparent;border-color:transparent;overflow:visible
+}
+.certificate-feature .certificate-preview{
+  background:transparent;border:0;box-shadow:none;
+  padding:clamp(12px,2vw,26px);transform:none
+}
+.certificate-preview > img:not([hidden]){
+  display:block;width:100%;height:auto;max-height:clamp(280px,50vw,540px);
+  object-fit:contain;border-radius:2px;
+  transform:perspective(1200px) rotateY(-9deg) rotateX(4deg) rotateZ(-2deg);
+  filter:drop-shadow(10px 18px 12px #0008);
+  transition:transform .35s ease,filter .35s ease
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .certificate-preview > img:not([hidden]):hover{
+    transform:perspective(1200px) rotateY(-3deg) rotateX(2deg) rotateZ(-1deg);
+    filter:drop-shadow(7px 15px 10px #0008)
+  }
+}
+.thumb-paper:has(img){
+  background:transparent;border:0;padding:2px
+}
+@media(prefers-reduced-motion:reduce){
+  .certificate-preview > img:not([hidden]){transform:none;transition:none}
+}
