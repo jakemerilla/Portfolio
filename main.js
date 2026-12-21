@@ -433,7 +433,6 @@ updateCurrentSection();
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const motionGroups = [
     ['.content-section > h2', 'wipe'],
-    ['#projects .project-item', 'rise'],
     ['.certificate-explorer', 'slide'],
     ['.design-carousel', 'zoom'],
     ['.academics-grid .template-card', 'rise'],
@@ -457,6 +456,25 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       entranceTargets.set(observationTarget, element);
       entranceObserver.observe(observationTarget);
     });
+  });
+
+  /* Reveal visible projects in sequence, including when scrolling on mobile. */
+  let nextProjectStart = 0;
+  const projectObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    const now = performance.now();
+    visible.forEach(entry => {
+      const delay = Math.min(540, Math.max(0, nextProjectStart - now));
+      entry.target.style.setProperty('--motion-delay', delay + 'ms');
+      entry.target.classList.add('motion-visible');
+      nextProjectStart = now + delay + 180;
+      projectObserver.unobserve(entry.target);
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -24px 0px'});
+  document.querySelectorAll('#projects .project-item').forEach(item => {
+    item.dataset.motion = 'rise';
+    item.classList.add('motion-ready');
+    projectObserver.observe(item);
   });
 }
 /* Account for the header growing when text is enlarged. */
