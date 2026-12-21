@@ -571,26 +571,34 @@ if (eventViewer && typeof eventViewer.showModal === 'function' && eventImages.le
   eventViewer.addEventListener('close', () => eventTrigger?.focus());
 }
 
-/* Reveal the event description word by word when it enters view. */
+/* Reveal all event text word by word when it enters view. */
 const eventDetails = document.querySelector('.event-details');
 if (eventDetails && 'IntersectionObserver' in window && !reducedMotion.matches) {
   let wordIndex = 0;
-  eventDetails.querySelectorAll('.event-animated-text').forEach(paragraph => {
-    const text = paragraph.textContent.trim();
+  const walker = document.createTreeWalker(eventDetails, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    if (walker.currentNode.textContent.trim()) textNodes.push(walker.currentNode);
+  }
+  textNodes.forEach(node => {
+    const text = node.textContent;
     const accessible = document.createElement('span');
     accessible.className = 'typewriter-accessible';
     accessible.textContent = text;
     const visual = document.createElement('span');
     visual.setAttribute('aria-hidden', 'true');
-    text.split(/\s+/).forEach((word, index) => {
-      if (index) visual.append(' ');
+    text.split(/(\s+)/).forEach(word => {
+      if (!word.trim()) {
+        visual.append(word);
+        return;
+      }
       const span = document.createElement('span');
       span.className = 'event-word';
       span.textContent = word;
-      span.style.setProperty('--word-delay', Math.min(wordIndex++ * 24, 1400) + 'ms');
+      span.style.setProperty('--word-delay', Math.min(wordIndex++ * 24, 1800) + 'ms');
       visual.append(span);
     });
-    paragraph.replaceChildren(accessible, visual);
+    node.replaceWith(accessible, visual);
   });
   eventDetails.classList.add('event-text-prepared');
   const eventTextObserver = new IntersectionObserver(entries => {
