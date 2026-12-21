@@ -168,6 +168,24 @@ function selectCertificate(key) {
   const photo = document.querySelector('#certificate-photo');
   photo.src = item.image;
   photo.alt = item.title + ' certificate';
+  const selected = document.querySelector('[data-certificate="' + key + '"]');
+  const viewport = document.querySelector('.certificate-thumbnails');
+  if (selected && viewport) {
+    const frame = viewport.getBoundingClientRect();
+    const button = selected.getBoundingClientRect();
+    const vertical = getComputedStyle(viewport).flexDirection === 'column';
+    const outside = vertical
+      ? button.top < frame.top || button.bottom > frame.bottom
+      : button.left < frame.left || button.right > frame.right;
+    if (outside) {
+      viewport.scrollTo({
+        ...(vertical
+          ? {top:viewport.scrollTop + button.top - frame.top - (frame.height - button.height) / 2}
+          : {left:viewport.scrollLeft + button.left - frame.left - (frame.width - button.width) / 2}),
+        behavior:reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    }
+  }
   typeCertificateText();
 }
 document.querySelectorAll('[data-certificate]').forEach(button => {
@@ -378,17 +396,6 @@ if (certificateViewport && certificateButtons.length) {
     certificateIndex = (certificateIndex + direction + certificateButtons.length) % certificateButtons.length;
     const button = certificateButtons[certificateIndex];
     selectCertificate(button.dataset.certificate);
-    const viewportRect = certificateViewport.getBoundingClientRect();
-    const buttonRect = button.getBoundingClientRect();
-    const vertical = getComputedStyle(certificateViewport).flexDirection === 'column';
-    const scroll = vertical
-      ? {top:certificateViewport.scrollTop + buttonRect.top - viewportRect.top -
-          (viewportRect.height - buttonRect.height) / 2}
-      : {left:certificateViewport.scrollLeft + buttonRect.left - viewportRect.left -
-          (viewportRect.width - buttonRect.width) / 2};
-    certificateViewport.scrollTo({
-      ...scroll, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-    });
   }
   certificateButtons.forEach((button,index) => button.addEventListener('click', () => { certificateIndex = index; }));
   document.querySelector('#certificate-previous').onclick = () => moveCertificate(-1);

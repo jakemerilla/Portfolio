@@ -1548,6 +1548,58 @@ img[src$="basic-computer-literacy-excellence.svg"] {
 @media (prefers-reduced-motion: reduce) {
   .event-text-prepared .event-word { opacity: 1; animation: none; }
 }
+
+/* Keep media proportional and the selected certificate visible at every width. */
+#certificates .certificate-description h3 {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#certificates .certificate-preview > img:not([hidden]) {
+  max-height: min(72dvh, 720px);
+  object-fit: contain;
+}
+.event-gallery {
+  width: 100%;
+  min-width: 0;
+}
+.event-highlight img, .event-thumbnails img {
+  object-fit: contain;
+}
+.event-thumbnails button {
+  min-width: 0;
+}
+@media (min-width: 1000px) {
+  #certificates .certificate-media .certificate-thumbnails {
+    max-height: min(70dvh, 560px);
+  }
+  #certificates .certificate-media .certificate-thumb {
+    padding: 7px;
+    gap: 5px;
+  }
+  #certificates .certificate-media .thumb-paper {
+    aspect-ratio: auto;
+    height: clamp(44px, 4vw, 60px);
+  }
+  #certificates .certificate-thumb > span:last-child {
+    font-size: .9rem;
+    line-height: 1.3;
+  }
+}
+@media (max-width: 900px) {
+  #academics .academic-event {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 28px);
+  }
+}
+@media (min-width: 361px) and (max-width: 480px) {
+  #certificates .certificate-media .certificate-thumb {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+  #certificates .certificate-thumb > span:last-child {
+    font-size: .875rem;
+  }
+  .event-thumbnails { gap: 6px; }
+}
 @media (max-width: 760px) {
   #academics .academic-event { grid-template-columns: minmax(0, 1fr); }
 }
