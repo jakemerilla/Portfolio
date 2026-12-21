@@ -481,3 +481,46 @@ function updateHeaderHeight() {
 updateHeaderHeight();
 if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(pageHeader);
 else window.addEventListener('resize', updateHeaderHeight);
+
+/* The comic is a single gallery entry with a separate page viewer. */
+const comicReader = document.querySelector('#comic-reader');
+if (comicReader && typeof comicReader.showModal === 'function') {
+  const comicPage = document.querySelector('#comic-page');
+  const comicCount = document.querySelector('#comic-count');
+  const comicPrev = document.querySelector('#comic-prev');
+  const comicNext = document.querySelector('#comic-next');
+  const comicPages = [1, 2, 3, 4].map(n => 'ImportantFile/graphic-design/uts-comic-' + n + '.png');
+  let comicIndex = 0;
+  let comicTrigger = null;
+  function showComicPage(index) {
+    comicIndex = Math.max(0, Math.min(comicPages.length - 1, index));
+    comicPage.src = comicPages[comicIndex];
+    comicPage.alt = 'UTS comic, page ' + (comicIndex + 1);
+    comicCount.textContent = 'Page ' + (comicIndex + 1) + ' of ' + comicPages.length;
+    comicPrev.disabled = comicIndex === 0;
+    comicNext.disabled = comicIndex === comicPages.length - 1;
+  }
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('a.comic-open');
+    if (!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    comicTrigger = trigger;
+    showComicPage(0);
+    comicReader.showModal();
+  });
+  document.querySelector('#comic-close').addEventListener('click', () => comicReader.close());
+  comicPrev.addEventListener('click', () => showComicPage(comicIndex - 1));
+  comicNext.addEventListener('click', () => showComicPage(comicIndex + 1));
+  comicReader.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showComicPage(comicIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  comicReader.addEventListener('click', event => {
+    if (event.target === comicReader) comicReader.close();
+  });
+  comicReader.addEventListener('close', () => {
+    if (comicTrigger && comicTrigger.isConnected) comicTrigger.focus();
+  });
+}

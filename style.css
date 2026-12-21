@@ -1367,3 +1367,45 @@ main > section,main > section.hero{
 @media(prefers-reduced-motion:reduce){
   .typewriter-text.is-typing::after{animation:none}
 }
+/* Comic reader */
+#comic-reader {
+  width: min(850px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid #64404d;
+  border-radius: 18px;
+  color: #fff;
+  background: #1b1719;
+  overflow: auto;
+}
+#comic-reader::backdrop { background: #000b; }
+.comic-reader-content { display: grid; gap: 12px; padding: clamp(12px, 3vw, 24px); }
+.comic-reader-header, .comic-reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.comic-reader-header h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); }
+#comic-page {
+  display: block;
+  width: 100%;
+  height: min(68dvh, 900px);
+  object-fit: contain;
+}
+.comic-reader-controls { justify-content: center; }
+.comic-reader-content button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #79505f;
+  border-radius: 50%;
+  background: #33212a;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+.comic-reader-content button:disabled { opacity: .35; cursor: default; }
+.comic-reader-content button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jake O. Merilla | Portfolio</title>
 <meta name="description" content="Personal portfolio of Jake O. Merilla, BSIT-1A student.">
-<link rel="stylesheet" href="style.css?v=drag-design-carousel">
-<script defer src="main.js?v=drag-design-carousel"></script>
+<link rel="stylesheet" href="style.css?v=comic-reader">
+<script defer src="main.js?v=comic-reader"></script>
 <script defer src="personal-calendar.js?v=1"></script>
 </head>
 <body>
@@ -130,6 +130,12 @@
 <div class="gallery-caption"><h3>RPH Website Design</h3></div>
 </a>
 </article>
+<article class="gallery-card comic-card">
+<a class="comic-open" href="ImportantFile/graphic-design/uts-comic-1.png">
+<div class="gallery-image"><img src="ImportantFile/graphic-design/uts-comic-1.png" alt="UTS comic, first page" loading="lazy"></div>
+<div class="gallery-caption"><h3>UTS Comic</h3></div>
+</a>
+</article>
 <!-- Replace the empty message with a card for each design.
 <article class="gallery-card">
   <a href="ImportantFile/graphic-design/design.png" target="_blank" rel="noopener noreferrer">
@@ -141,6 +147,20 @@
 </div>
 </div>
 </section>
+<dialog id="comic-reader" aria-labelledby="comic-title">
+  <div class="comic-reader-content">
+    <div class="comic-reader-header">
+      <h2 id="comic-title">UTS Comic</h2>
+      <button type="button" id="comic-close" aria-label="Close comic viewer">×</button>
+    </div>
+    <img id="comic-page" src="ImportantFile/graphic-design/uts-comic-1.png" alt="UTS comic, page 1">
+    <div class="comic-reader-controls">
+      <button type="button" id="comic-prev" aria-label="Previous page">‹</button>
+      <span id="comic-count" aria-live="polite">Page 1 of 4</span>
+      <button type="button" id="comic-next" aria-label="Next page">›</button>
+    </div>
+  </div>
+</dialog>
 <section id="academics" class="content-section">
 <h2>Academics</h2>
 <div class="academics-grid">
