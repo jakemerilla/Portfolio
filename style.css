@@ -1530,6 +1530,27 @@ img[src$="hubog-2026-best-presenter.png"] {
   object-fit: contain;
 }
 #event-viewer .comic-reader-header h2 { font-size: clamp(20px, 3vw, 28px); margin: 0; }
+
+.event-details p {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
+.event-text-prepared .event-word {
+  display: inline-block;
+  opacity: 0;
+}
+.event-text-visible .event-word {
+  animation: event-word-reveal .55s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: var(--word-delay, 0ms);
+}
+@keyframes event-word-reveal {
+  from { opacity: 0; transform: translateY(.5em); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-text-prepared .event-word { opacity: 1; animation: none; }
+}
 @media (max-width: 760px) {
   #academics .academic-event { grid-template-columns: minmax(0, 1fr); }
 }
