@@ -670,6 +670,7 @@ body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 
 /* Layered graphic-design carousel */
 .design-carousel{margin-top:20px}
+.design-carousel .design-carousel-track > .gallery-card:only-child{width:100%;max-width:600px}
 .design-carousel .carousel-controls{display:none}
 .design-carousel.is-ready .design-carousel-track{
   display:block;position:relative;overflow:hidden;margin:0;
