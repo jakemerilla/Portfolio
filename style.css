@@ -1796,6 +1796,16 @@ main > section { scroll-margin-top: 16px; }
   .hero .id-display { width: min(205px, 85%); }
   .hero .id-display .profile-side-logo { width: min(90vw, 420px); }
 }
+
+/* Offset the emblem to the right of the ID while keeping it in the hero. */
+@media (min-width: 761px) {
+  .hero .id-display { left: clamp(-120px, -7vw, -40px); }
+  .hero .id-display .profile-side-logo { left: calc(50% + min(11vw, 160px)); }
+}
+@media (max-width: 760px) {
+  .hero .id-display { left: -8vw; }
+  .hero .id-display .profile-side-logo { left: calc(50% + 12vw); }
+}
 @media (max-width: 760px) {
   #academics .academic-event { grid-template-columns: minmax(0, 1fr); }
 }
