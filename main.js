@@ -75,6 +75,13 @@ if ('ResizeObserver' in window) {
 hanging.addEventListener('animationend', e => { if (e.animationName === 'dropIn') hanging.classList.remove('intro-drop'); });
 /* Replace sample dates and add image paths when your certificates are ready. */
 const certificateExamples = {
+  cssnc2: {
+    title:'Computer Systems Servicing NC II',
+    description:'TESDA’s Computer Systems Servicing NC II recognizes skills in installing and configuring computer systems, setting up computer networks and servers, and maintaining and repairing computer systems and networks.',
+    provider:'Technical Education and Skills Development Authority (TESDA)',
+    date:'January 9, 2026', validUntil:'January 8, 2031',
+    image:'ImportantFile/certificates/tesda-computer-systems-servicing-ncii.svg'
+  },
   web: {
     title:'Responsive Web Design',
     description:'freeCodeCamp is an online learning platform with programming lessons and projects. Its web design curriculum covers HTML and CSS.',
@@ -107,6 +114,9 @@ function selectCertificate(key) {
   document.querySelector('#certificate-title').textContent = item.title;
   document.querySelector('#certificate-definition').textContent = item.description;
   document.querySelector('#certificate-date').textContent = item.date || 'Not provided';
+  const validity = document.querySelector('#certificate-validity');
+  validity.hidden = !item.validUntil;
+  document.querySelector('#certificate-valid-until').textContent = item.validUntil || '';
   document.querySelector('#certificate-preview-title').textContent = item.title;
   document.querySelector('#certificate-preview-provider').textContent = item.provider;
   const photo = document.querySelector('#certificate-photo');
@@ -119,7 +129,7 @@ function selectCertificate(key) {
 document.querySelectorAll('[data-certificate]').forEach(button => {
   button.addEventListener('click', () => selectCertificate(button.dataset.certificate));
 });
-selectCertificate('web');
+selectCertificate('cssnc2');
 
 
 
