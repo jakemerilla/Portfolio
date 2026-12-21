@@ -2,11 +2,12 @@ const menu = document.querySelector('#menu');
 const links = document.querySelector('#links');
 const navigationHeader = document.querySelector('.site-header');
 const navigationBackdrop = document.querySelector('.nav-backdrop');
+const compactNavigation = window.matchMedia('(max-width: 1000px)');
 function toggleMenu(open, restoreFocus = false) {
   links.classList.toggle('open', open);
   navigationHeader.classList.toggle('is-nav-open', open);
   document.documentElement.classList.toggle('nav-overlay-open', open);
-  links.inert = !open;
+  links.inert = compactNavigation.matches && !open;
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   menu.textContent = open ? '×' : '☰';
@@ -17,12 +18,14 @@ function toggleMenu(open, restoreFocus = false) {
   }
 }
 toggleMenu(false);
+compactNavigation.addEventListener('change', () => toggleMenu(false));
 menu.addEventListener('click', () => {
   const opening = menu.getAttribute('aria-expanded') !== 'true';
   toggleMenu(opening, !opening);
 });
 navigationBackdrop.addEventListener('click', () => toggleMenu(false, true));
 links.addEventListener('click', event => {
+  if (!compactNavigation.matches) return;
   const link = event.target.closest('a');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   toggleMenu(false);
