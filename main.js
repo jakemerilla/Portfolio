@@ -100,7 +100,7 @@ const certificateExamples = {
     description:'This award recognizes exceptional presentation, creativity and dedication during HUBOG 2026 at the University of Camarines Norte.',
     provider:'HUBOG 2026, University of Camarines Norte',
     date:'November 13, 2026',
-    image:'ImportantFile/certificates/hubog-2026-best-presenter.png'
+    image:'ImportantFile/certificates/hubog-2026-best-presenter-transparent.png'
   }
 };
 let certificateVisible = false;
