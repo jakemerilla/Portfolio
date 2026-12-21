@@ -73,7 +73,6 @@ if ('ResizeObserver' in window) {
   laceObserver.observe(card);
 }
 hanging.addEventListener('animationend', e => { if (e.animationName === 'dropIn') hanging.classList.remove('intro-drop'); });
-/* Replace sample dates and add image paths when your certificates are ready. */
 const certificateExamples = {
   cssnc2: {
     title:'Computer Systems Servicing NC II',
@@ -82,20 +81,19 @@ const certificateExamples = {
     date:'January 9, 2026', validUntil:'January 8, 2031',
     image:'ImportantFile/certificates/tesda-computer-systems-servicing-ncii.svg'
   },
-  web: {
-    title:'Responsive Web Design',
-    description:'freeCodeCamp is an online learning platform with programming lessons and projects. Its web design curriculum covers HTML and CSS.',
-    provider:'freeCodeCamp', date:null, image:null
+  completion: {
+    title:'Computer Literacy Program',
+    description:'This certificate recognizes completion of the 28-hour Computer Literacy Program, covering Windows, Microsoft Office, printing, design, animation and basic PC troubleshooting.',
+    provider:'C.A.B. Industrial Technical Institute Inc. and Ralmex Opportunity Skills Development Services',
+    date:'June 9, 2024',
+    image:'ImportantFile/certificates/computer-literacy-completion.svg'
   },
-  javascript: {
-    title:'JavaScript',
-    description:'freeCodeCamp offers interactive programming lessons and projects. Its JavaScript curriculum covers functions, arrays, events and asynchronous code.',
-    provider:'freeCodeCamp', date:null, image:null
-  },
-  fullstack: {
-    title:'Full-Stack Developer',
-    description:'freeCodeCamp provides a full-stack curriculum covering the skills used to build both the interface and server side of web applications.',
-    provider:'freeCodeCamp', date:null, image:null
+  excellence: {
+    title:'Basic Computer Literacy Excellence',
+    description:'This Certificate of Excellence recognizes a top student in the Basic Computer Literacy 2024 batch at CITI Training Center.',
+    provider:'C.A.B. Industrial Technical Institute Inc. and Ralmex Opportunity Skills Development Services',
+    date:'June 9, 2024',
+    image:'ImportantFile/certificates/basic-computer-literacy-excellence.svg'
   }
 };
 let certificateVisible = false;
@@ -152,13 +150,6 @@ function selectCertificate(key) {
   stopCertificateTyping();
   document.querySelectorAll('[data-certificate]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.certificate === key));
-    const entry = certificateExamples[button.dataset.certificate];
-    if (entry.image) {
-      const paper = button.querySelector('.thumb-paper');
-      const image = document.createElement('img');
-      image.src = entry.image; image.alt = '';
-      paper.replaceChildren(image);
-    }
   });
   document.querySelector('#certificate-title').textContent = item.title;
   document.querySelector('#certificate-definition').textContent = item.description;
@@ -166,15 +157,10 @@ function selectCertificate(key) {
   const validity = document.querySelector('#certificate-validity');
   validity.hidden = !item.validUntil;
   document.querySelector('#certificate-valid-until').textContent = item.validUntil || '';
-  document.querySelector('#certificate-preview-title').textContent = item.title;
-  document.querySelector('#certificate-preview-provider').textContent = item.provider;
   if (certificateVisible) document.querySelector('#certificate-announcement').textContent = item.title + ' selected';
   const photo = document.querySelector('#certificate-photo');
-  const paper = document.querySelector('#certificate-paper');
-  photo.hidden = !item.image;
-  paper.hidden = Boolean(item.image);
-  if (item.image) { photo.src = item.image; photo.alt = item.title + ' certificate'; }
-  else { photo.removeAttribute('src'); photo.alt = ''; }
+  photo.src = item.image;
+  photo.alt = item.title + ' certificate';
   typeCertificateText();
 }
 document.querySelectorAll('[data-certificate]').forEach(button => {
