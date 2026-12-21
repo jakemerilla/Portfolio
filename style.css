@@ -1409,3 +1409,96 @@ main > section,main > section.hero{
 }
 .comic-reader-content button:disabled { opacity: .35; cursor: default; }
 .comic-reader-content button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Give the certificate artwork room and keep the selector below it. */
+#certificates .certificate-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(16px, 2.5vw, 40px);
+  text-align: left;
+}
+#certificates .certificate-description {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+#certificates .certificate-description h3 {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+#certificates .certificate-description p {
+  margin: 0 0 20px;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1rem + .15vw, 1.125rem);
+  line-height: 1.65;
+  text-align: left;
+}
+#certificates .certificate-source { margin: 12px 0; gap: 4px; line-height: 1.5; }
+#certificates .certificate-full-size {
+  display: inline-block;
+  margin-top: 8px;
+  color: #f0afc0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#certificates .certificate-media { display: contents; }
+#certificates .certificate-feature .certificate-preview {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 800px;
+  padding: 0;
+}
+#certificates .certificate-preview > img:not([hidden]) {
+  width: 100%;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+}
+#certificates .certificate-media .certificate-carousel {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+#certificates .certificate-media .certificate-thumbnails {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+  padding: 4px;
+}
+#certificates .certificate-media .certificate-thumb {
+  flex: 0 0 calc((100% - 24px) / 3);
+  width: auto;
+  min-width: 0;
+  padding: 10px;
+  gap: 8px;
+}
+#certificates .certificate-nav span { transform: none; }
+@media(max-width: 900px) {
+  #certificates .certificate-media .certificate-thumb { flex-basis: calc((100% - 12px) / 2); }
+}
+@media(max-width: 760px) {
+  #certificates .certificate-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #certificates .certificate-description { grid-column: 1; grid-row: 1; }
+  #certificates .certificate-feature .certificate-preview { grid-column: 1; grid-row: 2; max-width: 600px; }
+  #certificates .certificate-media .certificate-carousel { grid-row: 3; gap: 6px; }
+}
+@media(max-width: 520px) {
+  #certificates .certificate-media .certificate-thumb { flex-basis: 100%; }
+}

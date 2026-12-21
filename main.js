@@ -161,6 +161,7 @@ function selectCertificate(key) {
   const photo = document.querySelector('#certificate-photo');
   photo.src = item.image;
   photo.alt = item.title + ' certificate';
+  document.querySelector('#certificate-full-size').href = item.image;
   typeCertificateText();
 }
 document.querySelectorAll('[data-certificate]').forEach(button => {
