@@ -1878,6 +1878,7 @@ main > section { scroll-margin-top: 16px; }
   #academics .academics-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 760px) {
 /* Center the graphic design heading and artwork stage. */
 #graphic-design > h2 { margin-inline: auto; text-align: center; }
 #graphic-design .design-carousel {
@@ -1897,4 +1898,5 @@ main > section { scroll-margin-top: 16px; }
 #graphic-design .design-carousel {
   flex: none;
   align-self: center;
+}
 }
