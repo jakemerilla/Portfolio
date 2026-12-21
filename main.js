@@ -304,11 +304,20 @@ if (designCarousel) {
     if (!frame) frame = requestAnimationFrame(tick);
   }
   function stepBy(amount) { animateTo(Math.round(target) + amount); }
+  const previousDesign = designCarousel.querySelector('.design-prev');
+  const nextDesign = designCarousel.querySelector('.design-next');
+  if (sources.length === 1) {
+    designCarousel.classList.add('is-single');
+    previousDesign.disabled = true;
+    nextDesign.disabled = true;
+  }
   if (sources.length > 1) {
     track.replaceChildren();
     track.tabIndex = 0;
     track.setAttribute('aria-label','Graphic designs. Use arrow keys or drag to browse.');
     designCarousel.classList.add('is-ready','is-looping');
+    previousDesign.addEventListener('click', () => stepBy(-1));
+    nextDesign.addEventListener('click', () => stepBy(1));
     renderLoop();
     track.addEventListener('click', event => {
       const card = event.target.closest('.gallery-card');

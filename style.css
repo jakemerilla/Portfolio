@@ -672,6 +672,36 @@ body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 .design-carousel{margin-top:20px}
 .design-carousel .design-carousel-track > .gallery-card:only-child{width:100%;max-width:600px}
 .design-carousel .carousel-controls{display:none}
+/* Keep the layered presentation when only one design is available. */
+.design-carousel.is-single{position:relative}
+.design-carousel.is-single .design-carousel-track{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  height:clamp(250px,38vw,530px);margin:0;border-radius:18px
+}
+.design-carousel.is-single .design-carousel-track::before,
+.design-carousel.is-single .design-carousel-track::after{
+  content:"";position:absolute;top:50%;left:50%;width:min(58%,600px);
+  aspect-ratio:16/11;background:#21191d;border:1px solid #49323b;
+  border-radius:15px;box-shadow:0 12px 25px #0006;pointer-events:none
+}
+.design-carousel.is-single .design-carousel-track::before{transform:translate(-75%,-50%) scale(.8)}
+.design-carousel.is-single .design-carousel-track::after{transform:translate(-25%,-50%) scale(.8)}
+.design-carousel.is-single .gallery-card{
+  position:relative;z-index:1;width:min(58%,600px);max-width:none;
+  box-shadow:0 14px 32px #0008
+}
+.design-carousel.is-single .gallery-image{aspect-ratio:16/10}
+.design-carousel.is-single .gallery-caption{text-align:center}
+.design-carousel.is-single .carousel-controls{
+  position:absolute;inset:0;display:flex;justify-content:space-between;
+  align-items:center;margin:0;pointer-events:none
+}
+.design-carousel.is-single .carousel-controls button:disabled{opacity:.45;cursor:default}
+@media(max-width:600px){
+  .design-carousel.is-single .gallery-card,
+  .design-carousel.is-single .design-carousel-track::before,
+  .design-carousel.is-single .design-carousel-track::after{width:76%}
+}
 .design-carousel.is-ready .design-carousel-track{
   display:block;position:relative;overflow:hidden;margin:0;
   height:clamp(260px,42vw,490px);border-radius:18px;
