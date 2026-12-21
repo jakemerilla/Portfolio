@@ -98,9 +98,58 @@ const certificateExamples = {
     provider:'freeCodeCamp', date:null, image:null
   }
 };
+let certificateVisible = false;
+let certificateTypingFrame = 0;
+let certificateTypingNodes = [];
+function stopCertificateTyping() {
+  if (certificateTypingFrame) cancelAnimationFrame(certificateTypingFrame);
+  certificateTypingFrame = 0;
+  for (const {element, text} of certificateTypingNodes) element.textContent = text;
+  certificateTypingNodes = [];
+}
+function typeCertificateText() {
+  stopCertificateTyping();
+  if (!certificateVisible || reducedMotion.matches) return;
+  const elements = ['#certificate-title', '#certificate-definition', '#certificate-date', '#certificate-valid-until']
+    .map(selector => document.querySelector(selector))
+    .filter(element => element && !element.closest('[hidden]') && element.textContent.trim());
+  certificateTypingNodes = elements.map(element => {
+    const text = element.textContent;
+    const characters = Array.from(text);
+    const accessible = document.createElement('span');
+    accessible.className = 'typewriter-accessible';
+    accessible.textContent = text;
+    const reserve = document.createElement('span');
+    reserve.className = 'typewriter-reserve';
+    reserve.setAttribute('aria-hidden', 'true');
+    reserve.textContent = text;
+    const visible = document.createElement('span');
+    visible.className = 'typewriter-text';
+    visible.setAttribute('aria-hidden', 'true');
+    element.replaceChildren(accessible, reserve, visible);
+    return {element, text, characters, visible};
+  });
+  let started = null;
+  function frame(now) {
+    if (started === null) started = now;
+    let count = Math.floor((now - started) / 15);
+    let complete = true;
+    for (const node of certificateTypingNodes) {
+      const shown = Math.max(0, Math.min(count, node.characters.length));
+      node.visible.textContent = node.characters.slice(0, shown).join('');
+      node.visible.classList.toggle('is-typing', count >= 0 && count < node.characters.length);
+      if (count < node.characters.length) complete = false;
+      count -= node.characters.length + 8;
+    }
+    if (complete) stopCertificateTyping();
+    else certificateTypingFrame = requestAnimationFrame(frame);
+  }
+  certificateTypingFrame = requestAnimationFrame(frame);
+}
 function selectCertificate(key) {
   const item = certificateExamples[key];
   if (!item) return;
+  stopCertificateTyping();
   document.querySelectorAll('[data-certificate]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.certificate === key));
     const entry = certificateExamples[button.dataset.certificate];
@@ -119,17 +168,40 @@ function selectCertificate(key) {
   document.querySelector('#certificate-valid-until').textContent = item.validUntil || '';
   document.querySelector('#certificate-preview-title').textContent = item.title;
   document.querySelector('#certificate-preview-provider').textContent = item.provider;
+  if (certificateVisible) document.querySelector('#certificate-announcement').textContent = item.title + ' selected';
   const photo = document.querySelector('#certificate-photo');
   const paper = document.querySelector('#certificate-paper');
   photo.hidden = !item.image;
   paper.hidden = Boolean(item.image);
   if (item.image) { photo.src = item.image; photo.alt = item.title + ' certificate'; }
   else { photo.removeAttribute('src'); photo.alt = ''; }
+  typeCertificateText();
 }
 document.querySelectorAll('[data-certificate]').forEach(button => {
   button.addEventListener('click', () => selectCertificate(button.dataset.certificate));
 });
 selectCertificate('cssnc2');
+const certificateSection = document.querySelector('#certificates');
+if ('IntersectionObserver' in window) {
+  const certificateObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && !certificateVisible) {
+        certificateVisible = true;
+        typeCertificateText();
+      } else if (!entry.isIntersecting && certificateVisible) {
+        certificateVisible = false;
+        stopCertificateTyping();
+      }
+    }
+  }, {threshold:0.01});
+  certificateObserver.observe(certificateSection);
+} else {
+  certificateVisible = true;
+  typeCertificateText();
+}
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) stopCertificateTyping();
+});
 
 /* Tilt the displayed certificate toward the pointer on hover. */
 const certificatePreview = document.querySelector('.certificate-preview');
