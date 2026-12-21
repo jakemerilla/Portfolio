@@ -1,6 +1,6 @@
 # Jake O. Merilla’s portfolio
 
-This is a static portfolio for [GitHub Pages](https://jakemerilla.github.io/Portfolio/). Open `index.html` directly or run `node server.js` and visit [the local preview](http://127.0.0.1:3000/). There is no build or dependency installation step.
+This static portfolio works from a local folder or a GitHub Pages project path. Open `index.html` directly or run `node server.js` and visit [the local preview](http://127.0.0.1:3000/). There is no build or dependency installation step.
 
 If port 3000 is already in use, set `$env:PORT = '4193'` in PowerShell before starting the server. Open the address printed in the terminal.
 
