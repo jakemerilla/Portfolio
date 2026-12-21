@@ -1768,25 +1768,12 @@ main > section { scroll-margin-top: 16px; }
   .site-header #links, .site-header #links.open, .nav-backdrop { transition: none; }
 }
 
-/* Center the school emblem behind the hanging ID. */
+/* The ID sits in front of the hero's decorative school emblem. */
 .hero .id-display {
   position: relative;
   isolation: isolate;
   width: min(285px, 90%);
   flex: none;
-}
-.hero .id-display .profile-side-logo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  right: auto;
-  width: min(45vw, 650px);
-  height: auto;
-  max-width: none;
-  max-height: none;
-  transform: translate(-50%, -50%);
-  opacity: .1;
-  z-index: 0;
 }
 .hero .id-display .hanging {
   width: 100%;
@@ -1794,17 +1781,6 @@ main > section { scroll-margin-top: 16px; }
 }
 @media (max-width: 760px) {
   .hero .id-display { width: min(205px, 85%); }
-  .hero .id-display .profile-side-logo { width: min(90vw, 420px); }
-}
-
-/* Offset the emblem to the right of the ID while keeping it in the hero. */
-@media (min-width: 761px) {
-  .hero .id-display { left: clamp(-120px, -7vw, -40px); }
-  .hero .id-display .profile-side-logo { left: calc(50% + min(11vw, 160px)); }
-}
-@media (max-width: 760px) {
-  .hero .id-display { left: -8vw; }
-  .hero .id-display .profile-side-logo { left: calc(50% + 12vw); }
 }
 
 /* Fit the ID beside the introduction on smaller screens. */
@@ -1847,10 +1823,6 @@ main > section { scroll-margin-top: 16px; }
     align-self: start;
   }
   .hero .id-display { width: 100%; left: 0; }
-  .hero .id-display .profile-side-logo {
-    width: min(40vw, 230px);
-    left: 62%;
-  }
   .hero .id-display .hanging { width: 100%; padding: 0; }
   .hero .id-card { padding: clamp(5px, 1.5vw, 10px); border-radius: 10px; }
   .hero .card-top { font-size: clamp(5px, 1.5vw, 9px); min-height: 0; margin: 0 0 5px; }
@@ -1865,6 +1837,39 @@ main > section { scroll-margin-top: 16px; }
     background-size: 9px auto;
   }
   .hero .lace-clip { width: 25px; height: 5px; bottom: -3px; }
+}
+
+/* Keep the emblem behind all hero content. */
+.hero > .profile-side-logo {
+  position: absolute;
+  top: 50%;
+  right: 2%;
+  left: auto;
+  width: min(75vw, 950px);
+  height: auto;
+  max-width: none;
+  max-height: 90%;
+  object-fit: contain;
+  transform: translateY(-50%);
+  opacity: .1;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.hero .intro,
+.hero .intro-heading,
+.hero .intro > p,
+.hero .card-stage {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .hero > .profile-side-logo {
+    left: 50%;
+    right: auto;
+    width: min(95vw, 520px);
+    transform: translate(-50%, -50%);
+  }
 }
 @media (max-width: 760px) {
   #academics .academic-event { grid-template-columns: minmax(0, 1fr); }
