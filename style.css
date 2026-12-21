@@ -827,69 +827,6 @@ body,button{font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
   -webkit-user-drag:none;user-select:none
 }
 
-/* Logo beside the ID card */
-.hero .profile-side-logo{
-  position:absolute;right:0;top:50%;transform:translateY(-50%);
-  width:clamp(48px,7vw,100px);height:auto;object-fit:contain;
-  pointer-events:none;user-select:none
-}
-@media(max-width:1000px) and (min-width:761px){
-  .hero .profile-side-logo{width:48px}
-}
-@media(max-width:760px){
-  .hero .card-stage{padding-right:clamp(44px,14vw,75px)}
-  .hero .profile-side-logo{top:calc(50% + 90px);right:0;width:clamp(38px,12vw,66px)}
-}
-
-/* Larger emblem beside the profile card */
-@media(min-width:761px){
-  .hero .card-stage{padding-right:clamp(88px,15vw,210px)}
-  .hero .profile-side-logo{width:clamp(64px,11vw,170px)}
-}
-@media(max-width:760px){
-  .hero .card-stage{padding-right:clamp(58px,18vw,110px)}
-  .hero .profile-side-logo{width:clamp(46px,17vw,95px)}
-}
-
-/* Large emblem with a transparent background */
-@media(min-width:761px){
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(24px,4vw,70px)}
-  .hero .card-stage{padding-right:clamp(120px,19vw,260px)}
-  .hero .profile-side-logo{width:clamp(100px,18vw,230px);height:auto;background:transparent;opacity:1}
-}
-@media(max-width:760px){
-  .hero .card-stage{padding-right:clamp(86px,31vw,170px)}
-  .hero .profile-side-logo{width:clamp(72px,28vw,150px);height:auto;background:transparent;opacity:1}
-}
-
-.hero .card-stage{isolation:isolate}
-.hero .profile-side-logo{
-  width:500px;height:auto;max-width:none;opacity:.1;
-  background:transparent;z-index:0;right:calc(-1 * var(--pad))
-}
-.hero .hanging{z-index:1}
-@media(max-width:760px){
-  .hero .profile-side-logo{width:min(500px,90vw);right:0}
-}
-
-.hero .profile-side-logo{width:650px}
-@media(max-width:760px){
-  .hero .profile-side-logo{width:min(650px,90vw)}
-}
-
-
-
-
-.hero .profile-side-logo{
-  max-height:calc(100% - clamp(48px,8vh,120px));
-  object-fit:contain
-}
-
-.hero .card-stage{position:static}
-.hero .profile-side-logo{
-  top:0;right:0;transform:none;max-height:none
-}
-
 /* Readable text sizing across the website */
 body,button,input,select,textarea{
   font-size:clamp(16px,1.4vw,18px)
@@ -1280,11 +1217,6 @@ main > section{scroll-margin-top:var(--header-height,64px)}
   padding:0 clamp(12px,4vw,64px) 0 0
 }
 .hero .hanging{position:relative;width:min(285px,90%);padding:0;flex:none}
-.hero .profile-side-logo{
-  position:absolute;top:0;right:0;transform:none;
-  width:min(43vw,650px);height:auto;max-height:calc(100% - 24px);
-  object-fit:contain;opacity:.1;pointer-events:none
-}
 @media(max-width:760px){
   .hero{
     min-height:auto;grid-template-columns:minmax(0,1fr);
@@ -1292,7 +1224,6 @@ main > section{scroll-margin-top:var(--header-height,64px)}
   }
   .hero .card-stage{min-height:0;padding:155px 0 24px}
   .hero .hanging{width:min(205px,85%)}
-  .hero .profile-side-logo{width:min(42vw,190px)}
 }
 
 /* Let project previews use the full section width and wrap as space changes. */
@@ -1665,6 +1596,26 @@ img[src$="basic-computer-literacy-excellence.svg"] {
   .nav-panel-title, .nav-backdrop { display: none; }
   .site-header { padding-inline: 4vw; }
   main > .content-section { scroll-margin-top: var(--header-height, 64px); }
+  .site-header #links { position: relative; }
+  .site-header #links.has-indicator::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: var(--indicator-width);
+    height: var(--indicator-height);
+    transform: translate(var(--indicator-x), var(--indicator-y));
+    background: #38202a;
+    border: 1px solid #68404e;
+    border-radius: 10px;
+    pointer-events: none;
+    transition: transform .36s cubic-bezier(.22,.75,.25,1), width .3s ease, height .3s ease;
+  }
+  .site-header #links.has-indicator a:is(:hover, :focus-visible, [aria-current]) {
+    background: transparent;
+    border-color: transparent;
+  }
 }
 @media (max-width: 1000px) {
   html { scrollbar-gutter: stable; }
@@ -1775,19 +1726,56 @@ img[src$="basic-computer-literacy-excellence.svg"] {
   }
 }
 
-/* The ID sits in front of the hero's decorative school emblem. */
+/* On small screens the emblem is positioned relative to the whole hero. */
 .hero .id-display {
-  position: relative;
-  isolation: isolate;
-  width: min(285px, 90%);
+  --id-width: 285px;
+  width: min(var(--id-width), 90%);
   flex: none;
 }
 .hero .id-display .hanging {
   width: 100%;
   z-index: 1;
 }
-@media (max-width: 760px) {
-  .hero .id-display { width: min(205px, 85%); }
+.hero .profile-side-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(95vw, 520px);
+  height: auto;
+  max-width: none;
+  max-height: 90%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  opacity: .1;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.hero .intro, .hero .intro-heading, .hero .intro > p {
+  position: relative;
+  z-index: 1;
+}
+@media (width > 760px) and (max-width: 1000px) {
+  .hero .profile-side-logo {
+    left: auto;
+    right: 2%;
+    width: min(75vw, 950px);
+    transform: translateY(-50%);
+  }
+}
+@media (width > 1000px) {
+  .hero .id-display {
+    position: relative;
+    isolation: isolate;
+    /* Shift the card left only as far as its grid column allows. */
+    margin-inline-end: clamp(0px, 100% - var(--id-width), min(14vw, 240px));
+  }
+  .hero .profile-side-logo {
+    left: calc(50% + min(11vw, 160px));
+    /* Leave space for the ID and a small margin at the right edge. */
+    width: min(650px, 66vw - var(--id-width) - 48px);
+    max-height: max(380px, calc(100svh - var(--header-height, 64px) - 32px));
+  }
 }
 
 /* Fit the ID beside the introduction on smaller screens. */
@@ -1846,38 +1834,6 @@ img[src$="basic-computer-literacy-excellence.svg"] {
   .hero .lace-clip { width: 25px; height: 5px; bottom: -3px; }
 }
 
-/* Keep the emblem behind all hero content. */
-.hero > .profile-side-logo {
-  position: absolute;
-  top: 50%;
-  right: 2%;
-  left: auto;
-  width: min(75vw, 950px);
-  height: auto;
-  max-width: none;
-  max-height: 90%;
-  object-fit: contain;
-  transform: translateY(-50%);
-  opacity: .1;
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
-}
-.hero .intro,
-.hero .intro-heading,
-.hero .intro > p,
-.hero .card-stage {
-  position: relative;
-  z-index: 1;
-}
-@media (max-width: 760px) {
-  .hero > .profile-side-logo {
-    left: 50%;
-    right: auto;
-    width: min(95vw, 520px);
-    transform: translate(-50%, -50%);
-  }
-}
 @media (max-width: 760px) {
   #academics .academic-event { grid-template-columns: minmax(0, 1fr); }
 }

@@ -452,10 +452,37 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 /* Track the section currently in view for the top navigation. */
 const sectionLinks = [...document.querySelectorAll('#links a[href^="#"]')];
 const navigationSections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+let currentLink;
+
+// Move one highlight between links, then return it to the current section.
+function positionNavIndicator() {
+  if (compactNavigation.matches) {
+    links.classList.remove('has-indicator');
+    return;
+  }
+  const target = links.querySelector('a:focus-visible') || links.querySelector('a:hover') || currentLink;
+  if (!target) return;
+  const bounds = target.getBoundingClientRect();
+  const bar = links.getBoundingClientRect();
+  links.style.setProperty('--indicator-x', (bounds.left - bar.left) + 'px');
+  links.style.setProperty('--indicator-y', (bounds.top - bar.top) + 'px');
+  links.style.setProperty('--indicator-width', bounds.width + 'px');
+  links.style.setProperty('--indicator-height', bounds.height + 'px');
+  links.classList.add('has-indicator');
+}
+links.addEventListener('pointerover', positionNavIndicator);
+links.addEventListener('pointerleave', positionNavIndicator);
+links.addEventListener('focusin', positionNavIndicator);
+links.addEventListener('focusout', () => requestAnimationFrame(positionNavIndicator));
+compactNavigation.addEventListener('change', positionNavIndicator);
+document.fonts?.ready.then(positionNavIndicator);
+if ('ResizeObserver' in window) new ResizeObserver(positionNavIndicator).observe(links);
+else window.addEventListener('resize', positionNavIndicator);
+
 let navigationFrame = 0;
 function updateCurrentSection() {
   navigationFrame = 0;
-  const headerHeight = document.querySelector('.site-header').offsetHeight;
+  const headerHeight = navigationHeader.offsetHeight;
   const marker = headerHeight + Math.min(100, window.innerHeight * .15);
   let currentSection = 0;
   navigationSections.forEach((section, index) => {
@@ -464,10 +491,11 @@ function updateCurrentSection() {
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
     currentSection = sectionLinks.length - 1;
   }
-  sectionLinks.forEach((link, index) => {
-    if (index === currentSection) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  if (currentLink === sectionLinks[currentSection]) return;
+  currentLink?.removeAttribute('aria-current');
+  currentLink = sectionLinks[currentSection];
+  currentLink.setAttribute('aria-current', 'location');
+  positionNavIndicator();
 }
 function scheduleNavigationUpdate() {
   if (!navigationFrame) navigationFrame = requestAnimationFrame(updateCurrentSection);
